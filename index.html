@@ -16,17 +16,17 @@
             theme: {
                 extend: {
                     colors: {
-                        paper: '#F7F3E9',
-                        paperDark: '#EAE1CE',
-                        forest: '#233F34',
-                        forestLight: '#33594A',
-                        brass: '#B88940',
-                        brassLight: '#D4A85F',
-                        crimson: '#9B3B2E',
-                        crimsonLight: '#B84B3C',
-                        wood: '#5E4632',
-                        ink: '#221E1A',
-                        inkLight: '#4E463F'
+                        paper: '#F3EDE0',
+                        paperDark: '#E7DEC9',
+                        paperCard: '#FAF6EC',
+                        tealInk: '#2E5B62',
+                        tealLight: '#43767D',
+                        brick: '#B5493A',
+                        brickLight: '#CC5E4E',
+                        mustard: '#D6A03E',
+                        mustardLight: '#E5B863',
+                        ink: '#2A241E',
+                        inkLight: '#594E43'
                     },
                     fontFamily: {
                         serif: ['"Noto Serif TC"', 'serif'],
@@ -38,96 +38,164 @@
     </script>
 
     <style>
-        /* 全域基礎設定：溫暖復古深色桌布襯托中央 480px 行動舞台 */
+        /* ==================== 1970 早期網版印刷 × 手作檔案質感 ==================== */
+        :root {
+            --paper: #F3EDE0;
+            --paper-dark: #E7DEC9;
+            --teal: #2E5B62;
+            --brick: #B5493A;
+            --mustard: #D6A03E;
+            --ink: #2A241E;
+        }
+
         body {
-            background-color: #1F1C18;
-            background-image: radial-gradient(#332E27 1px, transparent 1px);
-            background-size: 24px 24px;
-            color: #221E1A;
+            background-color: #DFD5C0;
+            color: var(--ink);
             font-family: 'Noto Sans TC', sans-serif;
             font-size: 18px;
             line-height: 1.7;
             -webkit-tap-highlight-color: transparent;
             margin: 0;
             padding: 0;
+            position: relative;
+        }
+
+        /* 牛皮紙細微顆粒紋理 (純 SVG Noise) */
+        .kraft-texture {
+            background-color: #F3EDE0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E");
         }
 
         .font-serif-title {
             font-family: 'Noto Serif TC', serif;
         }
 
-        /* 視覺小說舞台容器：手機滿版，桌機置中 480px 精裝框 */
+        /* 紙張微磨損邊緣與手作卡片 */
+        .archival-card {
+            background-color: #FAF6EC;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+            border: 1.5px solid #C8BBA2;
+            box-shadow: 0 6px 20px rgba(42, 36, 30, 0.14), inset 0 0 28px rgba(181, 155, 115, 0.12);
+            border-radius: 14px;
+            position: relative;
+        }
+
+        /* 半透明米色和紙膠帶 (Masking Tape) */
+        .washi-tape {
+            position: absolute;
+            width: 78px;
+            height: 22px;
+            background: rgba(226, 208, 170, 0.72);
+            border-left: 2px dotted rgba(160, 140, 100, 0.45);
+            border-right: 2px dotted rgba(160, 140, 100, 0.45);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* 老照片白邊框 (Polaroid 質感) */
+        .photo-frame {
+            background: #FFFDF8;
+            padding: 8px 8px 22px 8px;
+            box-shadow: 0 4px 12px rgba(42, 36, 30, 0.22);
+            border: 1px solid #DDD3BE;
+            transform: rotate(-1.2deg);
+        }
+
+        /* 視覺小說舞台外框 */
         .vn-stage-shell {
             width: 100%;
-            max-width: 480px;
-            height: calc(100vh - 108px);
-            min-height: 580px;
+            max-width: 500px;
+            height: calc(100vh - 118px);
+            min-height: 590px;
             max-height: 860px;
             margin: 0 auto;
             position: relative;
             overflow: hidden;
-            background-color: #2A2520;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            background-color: #24363A;
+            box-shadow: 0 18px 44px rgba(42, 36, 30, 0.38);
         }
 
-        @media (min-width: 520px) {
+        @media (min-width: 540px) {
             .vn-stage-shell {
-                border-radius: 20px;
-                border: 3px solid #B88940;
+                border-radius: 18px;
+                border: 3px solid #2E5B62;
                 margin-top: 12px;
                 margin-bottom: 16px;
-                height: calc(100vh - 136px);
+                height: calc(100vh - 144px);
             }
         }
 
-        /* 復古紙張卡片 */
-        .vintage-card {
-            background-color: #FCF8EE;
-            border: 2px solid #C9B99B;
-            box-shadow: 0 8px 24px rgba(34, 30, 26, 0.18);
-            border-radius: 18px;
+        /* 圓形復古郵戳與蓋章動畫 */
+        @keyframes stampSlam {
+            0% { opacity: 0; transform: scale(2.2) rotate(-25deg); }
+            65% { opacity: 1; transform: scale(0.92) rotate(-10deg); }
+            100% { opacity: 0.92; transform: scale(1) rotate(-12deg); }
         }
-
-        /* 郵戳章樣式 */
-        .postmark {
-            border: 2px dashed #9B3B2E;
-            color: #9B3B2E;
-            transform: rotate(-5deg);
-            display: inline-block;
-            padding: 2px 12px;
-            border-radius: 8px;
+        .postmark-circle {
+            width: 112px;
+            height: 112px;
+            border: 3px double #B5493A;
+            border-radius: 50%;
+            color: #B5493A;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             font-family: 'Noto Serif TC', serif;
-            font-weight: 700;
-            letter-spacing: 0.1em;
+            font-weight: 900;
+            text-align: center;
+            background: rgba(181, 73, 58, 0.05);
+            box-shadow: inset 0 0 0 2px rgba(181, 73, 58, 0.28);
+            animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* 角色立繪呼吸與進場動畫 */
+        /* 輕柔微動畫：紙條飄入、火車煙霧、麵湯蒸氣、飄動雲朵、海浪 */
+        @keyframes paperFloatIn {
+            0% { opacity: 0; transform: translateY(-22px) rotate(-3deg) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+        }
+        .animate-paper-in {
+            animation: paperFloatIn 0.6s ease-out forwards;
+        }
+
+        @keyframes riseSoft {
+            0% { opacity: 0; transform: translateY(14px) scale(0.85); }
+            40% { opacity: 0.55; }
+            100% { opacity: 0; transform: translateY(-48px) scale(1.35); }
+        }
+        .anim-smoke { animation: riseSoft 4.8s ease-in-out infinite; }
+        .anim-steam { animation: riseSoft 3.2s ease-in-out infinite; }
+
+        @keyframes cloudDrift {
+            0% { transform: translateX(-18px); }
+            50% { transform: translateX(22px); }
+            100% { transform: translateX(-18px); }
+        }
+        .anim-cloud { animation: cloudDrift 14s ease-in-out infinite; }
+
+        @keyframes waveSway {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(-16px); }
+        }
+        .anim-wave { animation: waveSway 6.5s ease-in-out infinite; }
+
+        /* 角色立繪進場與呼吸 */
         @keyframes spriteEnter {
-            from { opacity: 0; transform: translateY(18px) scale(0.97); }
+            from { opacity: 0; transform: translateY(16px) scale(0.97); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
         @keyframes spriteBreathe {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-4px); }
+            50% { transform: translateY(-3px); }
         }
         .character-sprite {
-            animation: spriteEnter 0.55s ease-out forwards, spriteBreathe 4.2s ease-in-out 0.6s infinite;
-            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.42));
+            animation: spriteEnter 0.45s ease-out forwards, spriteBreathe 4.5s ease-in-out 0.5s infinite;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.38));
             user-select: none;
             pointer-events: none;
         }
-        .sprite-multiply-fallback {
-            mix-blend-mode: multiply;
-        }
-
-        /* 淡入動畫 */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
-        }
+        .sprite-multiply-fallback { mix-blend-mode: multiply; }
 
         /* 長輩友善大型滑桿 */
         input[type="range"].vintage-slider {
@@ -146,57 +214,58 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: #9B3B2E;
-            border: 4px solid #FCF8EE;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+            background: #B5493A;
+            border: 4px solid #FAF6EC;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
             cursor: pointer;
         }
-        input[type="range"].vintage-slider::-moz-range-thumb {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: #9B3B2E;
-            border: 4px solid #FCF8EE;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-            cursor: pointer;
-        }
-
-        /* 儀表板指針 */
         #gauge-needle {
             transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
             transform-origin: 150px 140px;
         }
 
-        /* 隱藏捲軸但保留滾動 */
+        /* 報紙線條與捲軸隱藏 */
+        .newspaper-rule {
+            border-top: 3px double #2A241E;
+            border-bottom: 1.5px solid #2A241E;
+        }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="kraft-texture min-h-screen flex flex-col">
 
-    <!-- ==================== 頂部固定導覽列 ==================== -->
-    <header class="sticky top-0 z-40 bg-forest text-paper shadow-lg border-b-4 border-brass">
-        <div class="max-w-3xl mx-auto px-3 py-2.5">
-            <div class="flex items-center justify-between mb-2">
-                <div class="flex items-center gap-2">
-                    <span class="bg-crimson text-paper text-xs font-bold px-2 py-0.5 rounded tracking-wider border border-paper/30">1970 檔案</span>
-                    <h1 class="font-serif-title text-base sm:text-lg font-bold tracking-wide text-paper">後山檔案・泰源歷史旅行</h1>
+    <!-- ==================== 頂部固定導覽列 (4 大分頁 + 語音開關) ==================== -->
+    <header class="sticky top-0 z-40 bg-tealInk text-paper shadow-md border-b-4 border-mustard">
+        <div class="max-w-4xl mx-auto px-3 py-2">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="bg-brick text-paper text-xs font-bold px-2 py-0.5 rounded border border-paper/40 shrink-0">1970 檔案</span>
+                    <h1 class="font-serif-title text-base sm:text-lg font-bold tracking-wide truncate">後山檔案・泰源歷史旅行</h1>
                 </div>
-                <span id="header-player-tag" class="text-xs sm:text-sm bg-forestLight px-2.5 py-0.5 rounded-full border border-brass/50 text-paper">
-                    林偵探
-                </span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="toggleAutoSpeak()" id="auto-speak-btn" class="text-xs sm:text-sm px-2.5 py-1 rounded-full border border-mustard/70 bg-tealLight/70 hover:bg-tealLight text-paper font-bold transition-all" title="開啟或關閉自動語音朗讀">
+                        🔇 自動朗讀：關
+                    </button>
+                    <span id="header-player-tag" class="hidden sm:inline-block text-xs bg-paper/15 px-2.5 py-1 rounded-full border border-paper/30">林偵探</span>
+                </div>
             </div>
-            <!-- 三大頁籤 -->
-            <nav class="grid grid-cols-3 gap-2" role="tablist">
-                <button onclick="switchTab('game')" id="tab-btn-game" class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl font-bold text-sm sm:text-base transition-all bg-paper text-forest shadow-inner">
-                    <span>🔍</span><span>偵探解謎</span>
+
+            <!-- 4 大分頁 -->
+            <nav class="grid grid-cols-4 gap-1.5" role="tablist">
+                <button onclick="switchTab('game')" id="tab-btn-game" class="flex items-center justify-center gap-1 py-2 px-1 rounded-xl font-bold text-xs sm:text-base transition-all bg-paper text-tealInk shadow-inner">
+                    <span>🕵️</span><span>偵探解謎</span>
                 </button>
-                <button onclick="switchTab('itinerary')" id="tab-btn-itinerary" class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl font-bold text-sm sm:text-base transition-all bg-forestLight/80 text-paper hover:bg-forestLight">
-                    <span>🗓️</span><span>4天行程表</span>
+                <button onclick="switchTab('board')" id="tab-btn-board" class="relative flex items-center justify-center gap-1 py-2 px-1 rounded-xl font-bold text-xs sm:text-base transition-all bg-tealLight/70 text-paper hover:bg-tealLight">
+                    <span>📌</span><span>案情板</span>
+                    <span id="board-badge" class="hidden absolute -top-1 -right-1 bg-brick text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-paper">新</span>
                 </button>
-                <button onclick="switchTab('notes')" id="tab-btn-notes" class="relative flex items-center justify-center gap-1 py-2 px-2 rounded-xl font-bold text-sm sm:text-base transition-all bg-forestLight/80 text-paper hover:bg-forestLight">
-                    <span>📓</span><span>偵探筆記</span>
-                    <span id="notes-badge" class="hidden absolute -top-1.5 -right-1 bg-crimson text-white text-xs font-bold px-1.5 py-0.5 rounded-full border-2 border-paper animate-bounce">新</span>
+                <button onclick="switchTab('itinerary')" id="tab-btn-itinerary" class="flex items-center justify-center gap-1 py-2 px-1 rounded-xl font-bold text-xs sm:text-base transition-all bg-tealLight/70 text-paper hover:bg-tealLight">
+                    <span>📅</span><span>4天行程</span>
+                </button>
+                <button onclick="switchTab('notes')" id="tab-btn-notes" class="relative flex items-center justify-center gap-1 py-2 px-1 rounded-xl font-bold text-xs sm:text-base transition-all bg-tealLight/70 text-paper hover:bg-tealLight">
+                    <span>📒</span><span>偵探筆記</span>
+                    <span id="notes-badge" class="hidden absolute -top-1 -right-1 bg-mustard text-ink text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-paper">新</span>
                 </button>
             </nav>
         </div>
@@ -206,87 +275,86 @@
     <main class="flex-1 w-full">
 
         <!-- ======================================================= -->
-        <!-- 頁籤一：視覺小說舞台 (【偵探解謎】)                         -->
+        <!-- 分頁 1：偵探解謎 (序幕 + 車上預習舊報紙 + VN 互動舞台)      -->
         <!-- ======================================================= -->
         <section id="tab-game" class="w-full flex justify-center">
             <div class="vn-stage-shell" id="vn-stage">
-                
-                <!-- 1. 滿版實景背景層 -->
-                <img id="vn-bg-img" src="image_86773b.jpg" alt="場景背景" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500">
-                <!-- 底部漸層暗角，確保角色與對話框清晰可讀 -->
-                <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80 pointer-events-none"></div>
 
-                <!-- 2. 舞台頂部懸浮資訊列 (類似參考圖頂部 HUD) -->
-                <div id="vn-top-hud" class="absolute top-0 left-0 right-0 z-20 p-3 flex items-center justify-between gap-2 hidden">
-                    <div id="vn-location-badge" class="bg-forest/90 backdrop-blur-sm text-paper text-sm font-bold px-3.5 py-1.5 rounded-full border border-brass/70 shadow-md">
+                <!-- 1. 滿版實景/網版套印背景層 -->
+                <div id="vn-bg-container" class="absolute inset-0 w-full h-full"></div>
+                <!-- 2. 場景專屬輕柔微動畫層 (煙霧/蒸氣/雲朵/海浪) -->
+                <div id="vn-ambient-layer" class="absolute inset-0 pointer-events-none z-[5]"></div>
+                <!-- 底部漸層暗角 -->
+                <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/75 pointer-events-none z-[6]"></div>
+
+                <!-- 3. 舞台頂部工具列 (景點名、背包、朗讀、章節切換) -->
+                <div id="vn-top-hud" class="absolute top-0 left-0 right-0 z-20 p-2.5 flex items-center justify-between gap-1.5 hidden">
+                    <div id="vn-location-badge" class="bg-tealInk/92 backdrop-blur-sm text-paper text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full border border-mustard/80 shadow-md truncate">
                         Day 1｜臺東舊站
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <button onclick="openClueSheet()" class="bg-paper/95 hover:bg-paper text-forest text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full border border-brass shadow-md active:scale-95">
-                            📜 查看線索
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="openBackpackModal()" class="relative bg-paper/95 hover:bg-white text-ink text-xs sm:text-sm font-bold px-2.5 py-1.5 rounded-full border border-tealInk/40 shadow active:scale-95">
+                            🎒 背包 <span id="bag-count" class="bg-brick text-paper text-[11px] px-1.5 rounded-full ml-0.5">0</span>
                         </button>
-                        <button onclick="replayCurrentDialogue()" class="bg-forest/90 hover:bg-forestLight text-paper text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full border border-paper/40 shadow-md active:scale-95">
-                            ↺ 重播
+                        <button onclick="speakCurrentDialogue()" id="vn-speak-btn" class="bg-mustard hover:bg-mustardLight text-ink text-xs sm:text-sm font-bold px-2.5 py-1.5 rounded-full shadow active:scale-95">
+                            🔊
+                        </button>
+                        <button onclick="openChapterSelectModal()" class="bg-tealInk/90 hover:bg-tealLight text-paper text-xs sm:text-sm font-bold px-2.5 py-1.5 rounded-full border border-paper/40 shadow active:scale-95">
+                            📋 章節
                         </button>
                     </div>
                 </div>
 
-                <!-- 3. 中央角色立繪層 (位於對話框正上方) -->
-                <div id="vn-sprite-layer" class="absolute inset-x-0 bottom-[168px] top-[56px] z-10 flex items-end justify-center pointer-events-none px-4 hidden">
-                    <img id="vn-character-img" src="" alt="角色立繪" class="character-sprite max-h-full max-w-[92%] object-contain">
+                <!-- 4. 中央角色立繪層 -->
+                <div id="vn-sprite-layer" class="absolute inset-x-0 bottom-[172px] top-[54px] z-10 flex items-end justify-center pointer-events-none px-4 hidden">
+                    <div id="vn-character-holder" class="h-full w-full flex items-end justify-center"></div>
                 </div>
 
-                <!-- 4. 底部對話框層 (Docked Bottom Dialogue Box) -->
+                <!-- 5. 下方大字體半透明對話框 -->
                 <div id="vn-dialogue-layer" class="absolute inset-x-0 bottom-0 z-20 p-3 hidden">
-                    <div onclick="advanceDialogue()" class="relative bg-[#FCF8EE]/95 backdrop-blur-md border-2 border-brass rounded-2xl p-4 pt-5 shadow-2xl cursor-pointer select-none active:scale-[0.99] transition-transform">
-                        <!-- 左上角說話者名牌 -->
-                        <div id="vn-speaker-plate" class="absolute -top-4 left-4 bg-forest text-paper font-serif-title font-bold text-base sm:text-lg px-4 py-1 rounded-xl border-2 border-brass shadow-md">
+                    <div onclick="advanceDialogue()" class="relative bg-[#2A241E]/92 backdrop-blur-md border-2 border-mustard rounded-2xl p-4 pt-5 shadow-2xl cursor-pointer select-none active:scale-[0.99] transition-transform">
+                        <div id="vn-speaker-plate" class="absolute -top-4 left-4 bg-tealInk text-paper font-serif-title font-bold text-base sm:text-lg px-4 py-1 rounded-xl border-2 border-mustard shadow-md">
                             阿霞姐
                         </div>
-                        <!-- 對話內容 (18px-20px 大字體) -->
-                        <p id="vn-dialogue-text" class="text-ink text-[18px] sm:text-[19px] leading-relaxed font-medium min-h-[84px] pr-2">
-                            <!-- 動態填入 -->
+                        <p id="vn-dialogue-text" class="text-paper text-[18px] sm:text-[19px] leading-relaxed font-medium min-h-[82px]">
                         </p>
-                        <!-- 右下角繼續按鈕 -->
-                        <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-paperDark">
-                            <span class="text-xs text-inkLight">點擊對話框繼續</span>
-                            <button type="button" class="bg-crimson hover:bg-crimsonLight text-paper text-sm font-bold px-4 py-1.5 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-paper/20">
+                            <span class="text-xs text-paper/70">點擊對話框繼續</span>
+                            <button type="button" class="bg-brick hover:bg-brickLight text-paper text-sm font-bold px-4 py-1 rounded-xl shadow">
                                 繼續 ▸
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 5. 序幕專屬覆蓋層 (神秘來信信封畫面) -->
-                <div id="vn-prologue-layer" class="absolute inset-0 z-30 bg-[#231F1B]/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-                    <div class="vintage-card w-full p-5 sm:p-6 text-center space-y-4 animate-fade-in border-2 border-brass">
-                        <span class="postmark text-sm">1970 年 2 月・臺東</span>
-                        <h2 class="font-serif-title text-2xl font-bold text-forest">序幕：一封神秘來信</h2>
-                        <p class="text-inkLight text-base">
-                            1970 年春節剛過，身為私家偵探的你，收到一封來自後山臺東的無署名牛皮紙信封……
-                        </p>
-                        <!-- 復古信封 SVG -->
-                        <svg viewBox="0 0 320 175" class="w-full max-w-[260px] mx-auto drop-shadow-md">
-                            <rect x="10" y="15" width="300" height="150" rx="10" fill="#E6D2B5" stroke="#5E4632" stroke-width="3"/>
-                            <path d="M10 20 L160 105 L310 20" fill="#D9C09E" stroke="#5E4632" stroke-width="3" stroke-linejoin="round"/>
-                            <circle cx="160" cy="102" r="22" fill="#9B3B2E" stroke="#6E2319" stroke-width="2"/>
-                            <text x="160" y="108" text-anchor="middle" fill="#F7F3E9" font-size="13" font-family="Noto Serif TC" font-weight="bold">機密</text>
-                        </svg>
-                        <div class="text-left bg-paperDark/70 p-3.5 rounded-xl border border-wood/20">
-                            <label for="player-name-input" class="block font-bold text-wood mb-1.5 text-base">請問您的偵探稱呼：</label>
-                            <input id="player-name-input" type="text" value="林偵探" placeholder="例如：林偵探、老爸"
-                                class="w-full px-4 py-2.5 text-lg rounded-xl border-2 border-wood/40 bg-white focus:border-forest focus:outline-none">
+                <!-- 6. 序幕覆蓋層 (神秘來信) -->
+                <div id="vn-prologue-layer" class="absolute inset-0 z-30 bg-[#2A241E]/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+                    <div class="archival-card w-full p-5 sm:p-6 text-center space-y-4 animate-paper-in">
+                        <div class="washi-tape -top-2.5 left-1/2 -translate-x-1/2 -rotate-2"></div>
+                        <div class="inline-block border-2 border-dashed border-brick text-brick font-serif-title font-bold text-sm px-3 py-0.5 rounded -rotate-2">
+                            1970 年 2 月・後山檔案
                         </div>
-                        <button onclick="openMysteryLetter()" class="w-full py-3.5 bg-crimson hover:bg-crimsonLight text-paper font-bold text-xl rounded-2xl shadow-lg active:scale-95 transition-transform">
+                        <h2 class="font-serif-title text-2xl font-bold text-tealInk">序幕：一封匿名委託信</h2>
+                        <p class="text-inkLight text-base">
+                            春節剛過，身為私家偵探的你，在信箱裡發現一封來自臺東的牛皮紙信封，上頭蓋著模糊的郵戳……
+                        </p>
+                        <div class="text-left bg-paperDark/70 p-3.5 rounded-xl border border-tealInk/25">
+                            <label for="player-name-input" class="block font-bold text-tealInk mb-1.5 text-base">請問您的偵探稱呼：</label>
+                            <input id="player-name-input" type="text" value="林偵探" placeholder="例如：林偵探、老爸"
+                                class="w-full px-4 py-2.5 text-lg rounded-xl border-2 border-tealInk/35 bg-white focus:border-tealInk focus:outline-none">
+                        </div>
+                        <button onclick="openMysteryLetter()" class="w-full py-3.5 bg-brick hover:bg-brickLight text-paper font-bold text-xl rounded-2xl shadow-lg active:scale-95 transition-transform">
                             ✉️ 拆開神秘來信
+                        </button>
+                        <button onclick="openChapterSelectModal()" class="w-full py-2 text-sm font-bold text-tealInk underline">
+                            📋 直接選擇章節（課堂 Demo / 跳轉）
                         </button>
                     </div>
                 </div>
 
-                <!-- 6. 中央彈出互動視窗層 (選項、小遊戲、解鎖卡皆在此置中彈出) -->
-                <div id="vn-modal-overlay" class="absolute inset-0 z-40 bg-black/60 backdrop-blur-[2px] hidden items-center justify-center p-3.5 overflow-y-auto">
-                    <div id="vn-modal-box" class="vintage-card w-full max-h-[92%] overflow-y-auto no-scrollbar p-5 border-3 border-brass animate-fade-in">
-                        <!-- 動態填入 -->
+                <!-- 7. 中央彈出互動視窗層 (預習舊報紙、選項、小遊戲、道具、蓋章回收) -->
+                <div id="vn-modal-overlay" class="absolute inset-0 z-40 bg-black/62 backdrop-blur-[2px] hidden items-center justify-center p-3 overflow-y-auto">
+                    <div id="vn-modal-box" class="archival-card w-full max-h-[94%] overflow-y-auto no-scrollbar p-5 border-2 border-tealInk animate-paper-in">
                     </div>
                 </div>
 
@@ -294,24 +362,54 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- 頁籤二：4 天行程表 (5 號骨架 + 6 號後勤預留區)              -->
+        <!-- 分頁 2：案情板 (牛皮紙案情板 + 磚紅毛線 SVG 動態串聯)       -->
         <!-- ======================================================= -->
-        <section id="tab-itinerary" class="hidden max-w-3xl mx-auto px-3 sm:px-5 py-5 animate-fade-in">
-            <div class="vintage-card p-5">
+        <section id="tab-board" class="hidden max-w-4xl mx-auto px-3 sm:px-5 py-5 animate-paper-in">
+            <div class="archival-card p-4 sm:p-6">
+                <div class="washi-tape -top-2.5 left-8 -rotate-3"></div>
+                <div class="washi-tape -top-2.5 right-8 rotate-3"></div>
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-paperDark pb-3 mb-4">
                     <div>
-                        <h2 class="font-serif-title text-2xl font-bold text-forest">4天3夜 歷史旅行行程表</h2>
-                        <p class="text-base text-inkLight mt-1">長輩友善步調・空間動線與歷史時間軸同步推進</p>
+                        <h2 class="font-serif-title text-2xl font-bold text-tealInk">📌 1970 泰源事件・偵探案情板</h2>
+                        <p class="text-sm sm:text-base text-inkLight">每完成一個景點，線索卡片會自動貼上並以「磚紅毛線」串聯因果！點擊卡片可查看詳情。</p>
                     </div>
-                    <span class="postmark text-sm">臺東 ⇄ 綠島</span>
+                    <span id="board-progress-tag" class="bg-brick text-paper text-sm font-bold px-3 py-1 rounded-full">已連結 0 / 6 站</span>
                 </div>
 
-                <!-- Day 1 ~ Day 4 切換按鈕 -->
+                <!-- 案情板視覺區 (SVG 紅線 + 可點擊線索節點) -->
+                <div class="relative bg-[#E6DAC1] rounded-2xl border-2 border-[#BFA988] p-3 sm:p-5 overflow-hidden shadow-inner">
+                    <svg id="case-board-svg" viewBox="0 0 720 440" class="w-full h-auto min-h-[300px]">
+                        <!-- 紅線層 (由 JS 動態繪製) -->
+                        <g id="board-lines-group"></g>
+                        <!-- 節點卡片層 (由 JS 動態繪製) -->
+                        <g id="board-nodes-group"></g>
+                    </svg>
+                </div>
+
+                <!-- 點擊案情板卡片後的詳情顯示區 -->
+                <div id="board-detail-box" class="mt-4 bg-paperCard p-4 rounded-xl border-2 border-tealInk/30 hidden">
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 分頁 3：4 天行程表 (5 號動線骨架 + 6 號後勤待補區)          -->
+        <!-- ======================================================= -->
+        <section id="tab-itinerary" class="hidden max-w-4xl mx-auto px-3 sm:px-5 py-5 animate-paper-in">
+            <div class="archival-card p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-paperDark pb-3 mb-4">
+                    <div>
+                        <h2 class="font-serif-title text-2xl font-bold text-tealInk">📅 4天3夜 歷史旅行行程表</h2>
+                        <p class="text-sm sm:text-base text-inkLight mt-1">長輩友善步調・空間動線與歷史時間軸同步推進（5 號骨架）</p>
+                    </div>
+                    <span class="border-2 border-dashed border-brick text-brick font-serif-title font-bold text-sm px-3 py-0.5 rounded -rotate-2">臺東 ⇄ 綠島</span>
+                </div>
+
                 <div class="grid grid-cols-4 gap-2 mb-5">
-                    <button onclick="selectItineraryDay(1)" id="itin-btn-1" class="py-2.5 rounded-xl font-bold text-base border-2 border-forest bg-forest text-paper">Day 1</button>
-                    <button onclick="selectItineraryDay(2)" id="itin-btn-2" class="py-2.5 rounded-xl font-bold text-base border-2 border-forest/30 bg-paper text-forest hover:bg-paperDark">Day 2</button>
-                    <button onclick="selectItineraryDay(3)" id="itin-btn-3" class="py-2.5 rounded-xl font-bold text-base border-2 border-forest/30 bg-paper text-forest hover:bg-paperDark">Day 3</button>
-                    <button onclick="selectItineraryDay(4)" id="itin-btn-4" class="py-2.5 rounded-xl font-bold text-base border-2 border-forest/30 bg-paper text-forest hover:bg-paperDark">Day 4</button>
+                    <button onclick="selectItineraryDay(1)" id="itin-btn-1" class="py-2.5 rounded-xl font-bold text-base border-2 border-tealInk bg-tealInk text-paper">Day 1</button>
+                    <button onclick="selectItineraryDay(2)" id="itin-btn-2" class="py-2.5 rounded-xl font-bold text-base border-2 border-tealInk/30 bg-paper text-tealInk hover:bg-paperDark">Day 2</button>
+                    <button onclick="selectItineraryDay(3)" id="itin-btn-3" class="py-2.5 rounded-xl font-bold text-base border-2 border-tealInk/30 bg-paper text-tealInk hover:bg-paperDark">Day 3</button>
+                    <button onclick="selectItineraryDay(4)" id="itin-btn-4" class="py-2.5 rounded-xl font-bold text-base border-2 border-tealInk/30 bg-paper text-tealInk hover:bg-paperDark">Day 4</button>
                 </div>
 
                 <div id="itinerary-content" class="space-y-4"></div>
@@ -319,36 +417,34 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- 頁籤三：偵探筆記 (戒嚴導讀、時代碎片、人物檔案室)           -->
+        <!-- 分頁 4：偵探筆記 (郵戳護照 + 時代背景 + 人物檔案)           -->
         <!-- ======================================================= -->
-        <section id="tab-notes" class="hidden max-w-3xl mx-auto px-3 sm:px-5 py-5 space-y-5 animate-fade-in">
-            <!-- 戒嚴與白色恐怖白話導讀 -->
-            <div class="vintage-card p-5 border-l-8 border-l-forest">
-                <div class="flex items-center gap-2 mb-2">
-                    <span class="text-2xl">📜</span>
-                    <h2 class="font-serif-title text-2xl font-bold text-forest">時代背景：戒嚴與白色恐怖白話導讀</h2>
-                </div>
-                <div class="space-y-3 text-ink text-base sm:text-lg leading-relaxed">
-                    <p>1949 年，政府宣布全臺灣進入長達 38 年的<strong>「戒嚴時期」</strong>。當時民眾不能隨便集會、不能組新政黨，連報紙、書籍和流行歌都要經過審查。</p>
-                    <p>在嚴苛的法律下，只要批評政府、看禁書或私下討論政治，就可能被秘密逮捕並送交軍事法庭審判。這段人人不敢隨便說話的歲月，就是我們常說的<strong>「白色恐怖」</strong>。</p>
-                    <p>1970 年代，許多政治犯先被關在臺東深山的<strong>泰源監獄</strong>，後來更在 1972 年被集體押送到四面環海的綠島<strong>「綠洲山莊」</strong>，與家人徹底隔離。</p>
-                </div>
-            </div>
-
-            <!-- 時代碎片 -->
-            <div class="vintage-card p-5">
+        <section id="tab-notes" class="hidden max-w-4xl mx-auto px-3 sm:px-5 py-5 space-y-5 animate-paper-in">
+            <!-- 郵戳護照 -->
+            <div class="archival-card p-5">
                 <div class="flex items-center justify-between border-b-2 border-paperDark pb-3 mb-4">
-                    <h3 class="font-serif-title text-xl font-bold text-wood">🧩 已收集的時代碎片（Day 1）</h3>
-                    <span id="notes-count" class="text-sm font-bold bg-paperDark text-wood px-3 py-1 rounded-full">0 / 4 已解鎖</span>
+                    <h2 class="font-serif-title text-2xl font-bold text-tealInk">💮 1970 郵戳收集護照</h2>
+                    <span id="stamp-count-badge" class="text-sm font-bold bg-paperDark text-ink px-3 py-1 rounded-full">0 / 6 枚</span>
                 </div>
-                <div id="notes-fragments-grid" class="grid grid-cols-1 gap-4"></div>
+                <div id="stamps-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
             </div>
 
-            <!-- 人物檔案室 -->
-            <div class="vintage-card p-5">
+            <!-- 戒嚴與白色恐怖白話導讀 -->
+            <div class="archival-card p-5 border-l-8 border-l-tealInk">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <h3 class="font-serif-title text-xl font-bold text-tealInk">📜 1970 年代時代背景白話導讀</h3>
+                    <button onclick="speakText('1949年，政府宣布全臺灣進入長達38年的戒嚴時期。當時不能隨便集會遊行，連報紙、書籍和流行歌都要經過審查。1970年2月8日，臺東泰源監獄爆發泰源事件，促使當局在1972年於綠島興建綠洲山莊並將大批政治犯移監隔離。')" class="bg-mustard text-ink text-xs sm:text-sm font-bold px-3 py-1 rounded-full">🔊 朗讀</button>
+                </div>
+                <div class="space-y-2.5 text-ink text-base leading-relaxed">
+                    <p>1949 年起臺灣進入長達 38 年的<strong>「戒嚴時期」</strong>，言論、出版與流行歌曲皆受嚴格審查。只要批評時政或私下討論政治，就可能被移送軍事法庭審判，這段歲月被稱為<strong>「白色恐怖」</strong>。</p>
+                    <p>1970 年 2 月 8 日大年初三，臺東<strong>泰源感訓監獄</strong>爆發「泰源事件」，江炳興、鄭金河等 6 位外役政治犯發起起義。事件震驚高層，直接促使政府於 1972 年在綠島啟用高牆封閉的<strong>「綠洲山莊」</strong>，將政治犯全面移監隔離。</p>
+                </div>
+            </div>
+
+            <!-- 歷史人物檔案室 -->
+            <div class="archival-card p-5">
                 <div class="border-b-2 border-paperDark pb-3 mb-4">
-                    <h3 class="font-serif-title text-xl font-bold text-wood">👤 人物檔案室</h3>
-                    <p class="text-sm text-inkLight mt-1">隨著 4 天旅程推進，認識真實歷史人物與在地引路人</p>
+                    <h3 class="font-serif-title text-xl font-bold text-tealInk">👤 歷史人物與引路人檔案卡</h3>
                 </div>
                 <div id="notes-characters-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
             </div>
@@ -356,14 +452,13 @@
 
     </main>
 
-    <!-- ==================== 輕提示條 (Toast) ==================== -->
-    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-forest text-paper px-5 py-3 rounded-2xl shadow-2xl border-2 border-brass font-bold text-base text-center max-w-[90vw]">
-    </div>
+    <!-- 輕提示條 -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-tealInk text-paper px-5 py-3 rounded-2xl shadow-2xl border-2 border-mustard font-bold text-base text-center max-w-[90vw]"></div>
 
-    <!-- ==================== 核心 JavaScript 邏輯 ==================== -->
+    <!-- ==================== 核心 JavaScript 引擎 ==================== -->
     <script>
         /* =========================================================
-           1. 全域狀態與圖片資源設定
+           1. 全域狀態與資產設定
         ========================================================= */
         const ASSETS = {
             bgStation: 'image_86773b.jpg',
@@ -372,31 +467,85 @@
             charFatherRaw: 'image_8673d5.jpg'
         };
 
-        // 儲存去背後的透明 PNG Data URL（若跨域則退回原圖 + mix-blend-mode: multiply）
         const PROCESSED_SPRITES = {
-            axia: { url: ASSETS.charAxiaRaw, fallback: false },
-            father: { url: ASSETS.charFatherRaw, fallback: false }
+            axia: { url: null, fallback: true },
+            father: { url: null, fallback: true }
         };
 
         const state = {
             playerName: '林偵探',
-            currentAct: 'prologue', // prologue | act1 | act2 | done
-            // 對話佇列與當前索引
+            autoSpeak: false,
+            currentAct: 0, // 0:序幕, 1:舊站, 2:公東, 3:都蘭, 4:東河橋, 5:泰源幽谷, 6:泰源監獄
             dialogueQueue: [],
             dialogueIndex: 0,
             onQueueComplete: null,
-            // 小遊戲 1 數值
+            // 背包道具
+            inventory: [], // { id, name, icon, desc }
+            // 已完成景點郵戳 (1~6)
+            completedActs: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false },
+            // 已解鎖人物
+            unlockedChars: { axia: false, father: false, amis: false, laizai: false, zhengzc: false, zhengjh: false, keqh: false },
+            // 小遊戲狀態
             noodlePrice: 25,
-            // 小遊戲 3 建築配對狀態
             selectedCard: null,
             floorSlots: { top: null, middle: null, bottom: null },
-            // 已解鎖筆記與人物
-            unlockedNotes: { noodle: false, song: false, station: false, chapel: false },
-            unlockedChars: { axia: false, father: false }
+            newsCluesFound: { date: false, troops: false, radio: false },
+            timelineStep: 0
         };
 
         /* =========================================================
-           2. Canvas 智慧去背工具 (Flood-Fill 去除白底轉透明 PNG)
+           2. 內建語音朗讀 (Web Speech API - zh-TW)
+        ========================================================= */
+        function stopSpeaking() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast('您的瀏覽器不支援語音朗讀功能');
+                return;
+            }
+            stopSpeaking();
+            const cleanText = text.replace(/<[^>]+>/g, '').replace(/[「」『』]/g, '');
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.lang = 'zh-TW';
+            utter.rate = 0.92; // 長輩友善稍慢語速
+            utter.pitch = 1.0;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function speakCurrentDialogue() {
+            if (window.speechSynthesis && window.speechSynthesis.speaking) {
+                stopSpeaking();
+                showToast('⏹ 已停止朗讀');
+                return;
+            }
+            const line = state.dialogueQueue[state.dialogueIndex];
+            if (line) {
+                const txt = line.text.replace(/\{PLAYER\}/g, state.playerName);
+                speakText(txt);
+            }
+        }
+
+        function toggleAutoSpeak() {
+            state.autoSpeak = !state.autoSpeak;
+            const btn = document.getElementById('auto-speak-btn');
+            if (state.autoSpeak) {
+                btn.textContent = '🔊 自動朗讀：開';
+                btn.className = 'text-xs sm:text-sm px-2.5 py-1 rounded-full border border-paper bg-mustard text-ink font-bold transition-all';
+                showToast('🔊 已開啟對話自動語音朗讀');
+            } else {
+                stopSpeaking();
+                btn.textContent = '🔇 自動朗讀：關';
+                btn.className = 'text-xs sm:text-sm px-2.5 py-1 rounded-full border border-mustard/70 bg-tealLight/70 hover:bg-tealLight text-paper font-bold transition-all';
+                showToast('🔇 已關閉自動朗讀');
+            }
+        }
+
+        /* =========================================================
+           3. Canvas 智慧去背 & 精緻網版套印 SVG 背景與立繪降級方案
         ========================================================= */
         function removeWhiteBackground(imgSrc, callback) {
             const img = new Image();
@@ -408,94 +557,178 @@
                     canvas.height = img.naturalHeight;
                     const ctx = canvas.getContext('2d', { willReadFrequently: true });
                     ctx.drawImage(img, 0, 0);
-
                     const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                     const data = imgData.data;
-                    const w = canvas.width;
-                    const h = canvas.height;
-
-                    // 從四個角落進行 BFS Flood-Fill，只去除外部連續的近白色背景，保留角色內部的白色（如毛巾、眼鏡反光、白髮）
+                    const w = canvas.width, h = canvas.height;
                     const visited = new Uint8Array(w * h);
                     const queue = new Int32Array(w * h);
                     let head = 0, tail = 0;
-
-                    function isNearWhite(idx) {
-                        const r = data[idx], g = data[idx + 1], b = data[idx + 2];
-                        return r > 232 && g > 232 && b > 232;
-                    }
-
-                    const seeds = [0, w - 1, (h - 1) * w, h * w - 1];
-                    for (const s of seeds) {
-                        if (!visited[s] && isNearWhite(s * 4)) {
-                            visited[s] = 1;
-                            queue[tail++] = s;
-                        }
-                    }
-
+                    const isNearWhite = idx => data[idx] > 232 && data[idx + 1] > 232 && data[idx + 2] > 232;
+                    [0, w - 1, (h - 1) * w, h * w - 1].forEach(s => {
+                        if (!visited[s] && isNearWhite(s * 4)) { visited[s] = 1; queue[tail++] = s; }
+                    });
                     while (head < tail) {
                         const pos = queue[head++];
-                        const pIdx = pos * 4;
-                        data[pIdx + 3] = 0; // 設為完全透明
-
-                        const x = pos % w;
-                        const y = (pos - x) / w;
-
-                        if (x > 0) {
-                            const n = pos - 1;
-                            if (!visited[n] && isNearWhite(n * 4)) { visited[n] = 1; queue[tail++] = n; }
-                        }
-                        if (x < w - 1) {
-                            const n = pos + 1;
-                            if (!visited[n] && isNearWhite(n * 4)) { visited[n] = 1; queue[tail++] = n; }
-                        }
-                        if (y > 0) {
-                            const n = pos - w;
-                            if (!visited[n] && isNearWhite(n * 4)) { visited[n] = 1; queue[tail++] = n; }
-                        }
-                        if (y < h - 1) {
-                            const n = pos + w;
-                            if (!visited[n] && isNearWhite(n * 4)) { visited[n] = 1; queue[tail++] = n; }
-                        }
+                        data[pos * 4 + 3] = 0;
+                        const x = pos % w, y = (pos - x) / w;
+                        if (x > 0 && !visited[pos - 1] && isNearWhite((pos - 1) * 4)) { visited[pos - 1] = 1; queue[tail++] = pos - 1; }
+                        if (x < w - 1 && !visited[pos + 1] && isNearWhite((pos + 1) * 4)) { visited[pos + 1] = 1; queue[tail++] = pos + 1; }
+                        if (y > 0 && !visited[pos - w] && isNearWhite((pos - w) * 4)) { visited[pos - w] = 1; queue[tail++] = pos - w; }
+                        if (y < h - 1 && !visited[pos + w] && isNearWhite((pos + w) * 4)) { visited[pos + w] = 1; queue[tail++] = pos + w; }
                     }
-
                     ctx.putImageData(imgData, 0, 0);
                     callback(canvas.toDataURL('image/png'), false);
-                } catch (e) {
-                    // 跨域限制時退回 mix-blend-mode: multiply
-                    callback(imgSrc, true);
-                }
+                } catch (e) { callback(null, true); }
             };
-            img.onerror = function () {
-                callback(imgSrc, true);
-            };
+            img.onerror = () => callback(null, true);
             img.src = imgSrc;
         }
 
         function preloadSprites() {
-            removeWhiteBackground(ASSETS.charAxiaRaw, (url, fallback) => {
-                PROCESSED_SPRITES.axia = { url, fallback };
-                if (state.currentAct === 'act1') applyCharacterSprite('axia');
-            });
-            removeWhiteBackground(ASSETS.charFatherRaw, (url, fallback) => {
-                PROCESSED_SPRITES.father = { url, fallback };
-                if (state.currentAct === 'act2') applyCharacterSprite('father');
-            });
+            removeWhiteBackground(ASSETS.charAxiaRaw, (url, fb) => { PROCESSED_SPRITES.axia = { url, fallback: fb }; });
+            removeWhiteBackground(ASSETS.charFatherRaw, (url, fb) => { PROCESSED_SPRITES.father = { url, fallback: fb }; });
         }
 
-        function applyCharacterSprite(key) {
-            const imgEl = document.getElementById('vn-character-img');
-            const sprite = PROCESSED_SPRITES[key];
-            if (!sprite) return;
-            imgEl.src = sprite.url;
-            if (sprite.fallback) {
-                imgEl.classList.add('sprite-multiply-fallback');
+        // 網版套印風 SVG 場景背景 (確保 6 幕永不破圖)
+        function getSvgBackground(type) {
+            const svgs = {
+                station: `<svg viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                    <rect width="500" height="800" fill="#DCE4DF"/>
+                    <circle cx="390" cy="140" r="55" fill="#D6A03E" opacity="0.75"/>
+                    <path d="M0 390 Q120 310 260 365 T500 340 L500 800 L0 800 Z" fill="#43767D" opacity="0.5"/>
+                    <rect x="0" y="450" width="500" height="350" fill="#E7DEC9"/>
+                    <rect x="40" y="340" width="420" height="120" fill="#2E5B62" rx="6"/>
+                    <rect x="65" y="365" width="75" height="65" fill="#F3EDE0"/><rect x="165" y="365" width="75" height="65" fill="#F3EDE0"/><rect x="265" y="365" width="75" height="65" fill="#F3EDE0"/><rect x="365" y="365" width="70" height="65" fill="#D6A03E"/>
+                    <line x1="0" y1="530" x2="500" y2="530" stroke="#2A241E" stroke-width="6"/><line x1="0" y1="555" x2="500" y2="555" stroke="#2A241E" stroke-width="6"/>
+                    <text x="250" y="325" text-anchor="middle" fill="#2E5B62" font-family="Noto Serif TC" font-weight="bold" font-size="22">臺東舊站・762mm 窄軌</text>
+                </svg>`,
+                chapel: `<svg viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                    <rect width="500" height="800" fill="#CFE0E2"/>
+                    <rect x="75" y="210" width="350" height="320" fill="#B8B2A6" stroke="#2A241E" stroke-width="3"/>
+                    <rect x="325" y="130" width="60" height="80" fill="#A6A095" stroke="#2A241E" stroke-width="2"/>
+                    <line x1="355" y1="75" x2="355" y2="155" stroke="#FAF6EC" stroke-width="8"/><line x1="330" y1="100" x2="380" y2="100" stroke="#FAF6EC" stroke-width="8"/>
+                    <rect x="115" y="245" width="32" height="45" fill="#B5493A"/><rect x="175" y="255" width="48" height="26" fill="#D6A03E"/><rect x="265" y="240" width="34" height="40" fill="#2E5B62"/>
+                    <rect x="95" y="330" width="310" height="65" fill="#B5493A" opacity="0.8"/><rect x="95" y="425" width="310" height="85" fill="#43767D" opacity="0.75"/>
+                    <rect x="0" y="530" width="500" height="270" fill="#5A7A64"/>
+                </svg>`,
+                dulan: `<svg viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                    <rect width="500" height="800" fill="#E8DFC8"/>
+                    <circle cx="110" cy="130" r="46" fill="#B5493A" opacity="0.8"/>
+                    <path d="M0 360 Q140 240 280 310 T500 280 L500 500 L0 500 Z" fill="#2E5B62"/>
+                    <rect x="0" y="430" width="500" height="120" fill="#43767D"/>
+                    <rect x="70" y="340" width="210" height="140" fill="#B5493A" stroke="#2A241E" stroke-width="3"/>
+                    <polygon points="55,340 175,265 295,340" fill="#2A241E"/>
+                    <rect x="295" y="230" width="36" height="250" fill="#594E43" stroke="#2A241E" stroke-width="3"/>
+                    <rect x="0" y="480" width="500" height="320" fill="#D9CCB0"/>
+                </svg>`,
+                bridge: `<svg viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                    <rect width="500" height="800" fill="#D8E3E2"/>
+                    <path d="M0 370 L160 220 L310 340 L440 210 L500 290 L500 520 L0 520 Z" fill="#2E5B62" opacity="0.85"/>
+                    <rect x="0" y="470" width="500" height="330" fill="#43767D"/>
+                    <path d="M0 430 L500 430" stroke="#B5493A" stroke-width="18"/>
+                    <path d="M40 430 Q140 355 240 430 Q340 355 440 430" fill="none" stroke="#B5493A" stroke-width="10"/>
+                    <rect x="135" y="430" width="16" height="130" fill="#E7DEC9"/><rect x="335" y="430" width="16" height="130" fill="#E7DEC9"/>
+                </svg>`,
+                valley: `<svg viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                    <rect width="500" height="800" fill="#C7D5D2"/>
+                    <polygon points="0,120 220,480 0,620" fill="#2E5B62"/>
+                    <polygon points="500,100 280,480 500,640" fill="#224449"/>
+                    <polygon points="150,480 250,350 350,480 500,800 0,800" fill="#43767D"/>
+                    <path d="M235 450 Q260 560 210 680 T270 800" fill="none" stroke="#F3EDE0" stroke-width="26" opacity="0.7"/>
+                </svg>`,
+                prison: `<svg viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                    <rect width="500" height="800" fill="#D9A87E"/>
+                    <circle cx="250" cy="240" r="78" fill="#B5493A" opacity="0.78"/>
+                    <path d="M0 370 Q160 270 330 330 T500 310 L500 500 L0 500 Z" fill="#2E5B62" opacity="0.85"/>
+                    <rect x="0" y="420" width="500" height="140" fill="#8C8375" stroke="#2A241E" stroke-width="3"/>
+                    <rect x="180" y="450" width="140" height="110" fill="#2A241E"/>
+                    <line x1="0" y1="410" x2="500" y2="410" stroke="#2A241E" stroke-width="3" stroke-dasharray="10 6"/>
+                    <rect x="0" y="560" width="500" height="240" fill="#594E43"/>
+                </svg>`
+            };
+            return svgs[type] || svgs.station;
+        }
+
+        // 精緻復古水彩風 SVG 角色立繪 (Day 2 全員 + Day 1 降級用)
+        function getSvgCharacter(key) {
+            const configs = {
+                axia: { skin: '#F4CEB4', hair: '#B8B8B8', shirt: '#43767D', accent: '#E7DEC9', prop: '🍜', label: '阿霞姐' },
+                father: { skin: '#F7D7C2', hair: '#CCCCCC', shirt: '#C99658', accent: '#DCE6EB', prop: '✝️', label: '錫質平神父' },
+                amis: { skin: '#D9A782', hair: '#2A241E', shirt: '#B5493A', accent: '#D6A03E', prop: '📜', label: '阿美族青年' },
+                chen: { skin: '#E5BC9E', hair: '#2A241E', shirt: '#3F4F3C', accent: '#D6A03E', prop: '🎖️', label: '陳明闙監獄官' },
+                laizai: { skin: '#EAC2A6', hair: '#2A241E', shirt: '#4E5E4A', accent: '#E7DEC9', prop: '🗺️', label: '衛兵賴在' },
+                zhengzc: { skin: '#E6BEA3', hair: '#2A241E', shirt: '#6C645A', accent: '#B5493A', prop: '💧', label: '鄭正成' },
+                zhengjh: { skin: '#DFAF8C', hair: '#2A241E', shirt: '#2E5B62', accent: '#D6A03E', prop: '✊', label: '鄭金河' },
+                keqh: { skin: '#F0CBB1', hair: '#55504A', shirt: '#594E43', accent: '#F3EDE0', prop: '📘', label: '柯旗化老師' }
+            };
+            const c = configs[key] || configs.amis;
+            return `<svg viewBox="0 0 260 340" class="character-sprite h-[88%] max-h-[340px] w-auto">
+                <ellipse cx="130" cy="318" rx="80" ry="14" fill="rgba(0,0,0,0.22)"/>
+                <!-- 身體 -->
+                <path d="M55 315 Q60 205 130 200 Q200 205 205 315 Z" fill="${c.shirt}" stroke="#2A241E" stroke-width="3.5"/>
+                <path d="M105 203 L130 250 L155 203 Z" fill="${c.accent}" stroke="#2A241E" stroke-width="2.5"/>
+                <!-- 頸部與頭部 -->
+                <rect x="114" y="168" width="32" height="36" rx="10" fill="${c.skin}" stroke="#2A241E" stroke-width="3"/>
+                <circle cx="130" cy="122" r="54" fill="${c.skin}" stroke="#2A241E" stroke-width="3.5"/>
+                <!-- 頭髮 -->
+                <path d="M76 116 Q78 58 130 58 Q182 58 184 116 Q165 86 130 88 Q95 86 76 116 Z" fill="${c.hair}" stroke="#2A241E" stroke-width="3"/>
+                <!-- 臉部表情 -->
+                <circle cx="110" cy="124" r="4.5" fill="#2A241E"/>
+                <circle cx="150" cy="124" r="4.5" fill="#2A241E"/>
+                ${key === 'father' || key === 'keqh' || key === 'axia' ? `<rect x="96" y="114" width="26" height="18" rx="5" fill="none" stroke="#2A241E" stroke-width="2.5"/><rect x="138" y="114" width="26" height="18" rx="5" fill="none" stroke="#2A241E" stroke-width="2.5"/><line x1="122" y1="123" x2="138" y2="123" stroke="#2A241E" stroke-width="2.5"/>` : ''}
+                <path d="M118 148 Q130 158 142 148" fill="none" stroke="#2A241E" stroke-width="3" stroke-linecap="round"/>
+                <!-- 象徵徽章 -->
+                <circle cx="184" cy="245" r="24" fill="#FAF6EC" stroke="#2E5B62" stroke-width="3"/>
+                <text x="184" y="254" text-anchor="middle" font-size="24">${c.prop}</text>
+            </svg>`;
+        }
+
+        function setStageBackground(type, realImgUrl) {
+            const container = document.getElementById('vn-bg-container');
+            if (realImgUrl) {
+                container.innerHTML = `<img src="${realImgUrl}" alt="實景" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML=getSvgBackground('${type}')">`;
             } else {
-                imgEl.classList.remove('sprite-multiply-fallback');
+                container.innerHTML = getSvgBackground(type);
+            }
+            setAmbientEffect(type);
+        }
+
+        function setAmbientEffect(type) {
+            const el = document.getElementById('vn-ambient-layer');
+            if (type === 'station') {
+                el.innerHTML = `
+                    <div class="anim-smoke absolute top-14 left-12 w-12 h-12 rounded-full bg-paper/45 blur-md"></div>
+                    <div class="anim-smoke absolute top-10 left-24 w-16 h-16 rounded-full bg-paper/35 blur-md" style="animation-delay:1.5s"></div>
+                    <div class="anim-steam absolute bottom-44 right-14 text-2xl opacity-60">〰️</div>
+                `;
+            } else if (type === 'chapel' || type === 'bridge') {
+                el.innerHTML = `
+                    <div class="anim-cloud absolute top-12 left-8 w-28 h-8 rounded-full bg-white/40 blur-sm"></div>
+                    <div class="anim-cloud absolute top-24 right-10 w-36 h-10 rounded-full bg-white/30 blur-sm" style="animation-delay:3s"></div>
+                `;
+            } else if (type === 'dulan') {
+                el.innerHTML = `
+                    <svg viewBox="0 0 500 60" class="anim-wave absolute bottom-40 left-0 w-[115%] opacity-35">
+                        <path d="M0 30 Q60 10 120 30 T240 30 T360 30 T480 30 T600 30" fill="none" stroke="#FAF6EC" stroke-width="5"/>
+                    </svg>
+                `;
+            } else {
+                el.innerHTML = '';
+            }
+        }
+
+        function setCharacterSprite(key) {
+            const holder = document.getElementById('vn-character-holder');
+            if (!key) { holder.innerHTML = ''; return; }
+            if ((key === 'axia' || key === 'father') && PROCESSED_SPRITES[key] && PROCESSED_SPRITES[key].url) {
+                holder.innerHTML = `<img src="${PROCESSED_SPRITES[key].url}" alt="${key}" class="character-sprite max-h-full max-w-[90%] object-contain">`;
+            } else {
+                holder.innerHTML = getSvgCharacter(key);
             }
         }
 
         /* =========================================================
-           3. 視覺小說舞台控制 (對話佇列、中央彈窗、提示)
+           4. 視覺小說對話與背包、彈窗、三段式節奏控制
         ========================================================= */
         function playDialogueQueue(lines, onComplete) {
             state.dialogueQueue = lines;
@@ -507,12 +740,16 @@
         function renderCurrentLine() {
             const line = state.dialogueQueue[state.dialogueIndex];
             if (!line) return;
+            if (line.char !== undefined) setCharacterSprite(line.char);
             const speaker = line.speaker === 'PLAYER' ? state.playerName : line.speaker;
+            const htmlText = line.text.replace(/\{PLAYER\}/g, state.playerName);
             document.getElementById('vn-speaker-plate').textContent = speaker;
-            document.getElementById('vn-dialogue-text').innerHTML = line.text.replace(/\{PLAYER\}/g, state.playerName);
+            document.getElementById('vn-dialogue-text').innerHTML = htmlText;
+            if (state.autoSpeak) speakText(htmlText);
         }
 
         function advanceDialogue() {
+            stopSpeaking();
             if (state.dialogueIndex < state.dialogueQueue.length - 1) {
                 state.dialogueIndex++;
                 renderCurrentLine();
@@ -523,23 +760,16 @@
             }
         }
 
-        function replayCurrentDialogue() {
-            if (state.dialogueQueue.length > 0) {
-                state.dialogueIndex = 0;
-                renderCurrentLine();
-                showToast('已重播本段對話');
-            }
-        }
-
         function openVnModal(htmlContent) {
+            stopSpeaking();
             const overlay = document.getElementById('vn-modal-overlay');
-            const box = document.getElementById('vn-modal-box');
-            box.innerHTML = htmlContent;
+            document.getElementById('vn-modal-box').innerHTML = htmlContent;
             overlay.classList.remove('hidden');
             overlay.classList.add('flex');
         }
 
         function closeVnModal() {
+            stopSpeaking();
             const overlay = document.getElementById('vn-modal-overlay');
             overlay.classList.add('hidden');
             overlay.classList.remove('flex');
@@ -553,36 +783,216 @@
             box._timer = setTimeout(() => box.classList.add('hidden'), duration);
         }
 
-        function unlockNote(noteId) {
-            if (!state.unlockedNotes[noteId]) {
-                state.unlockedNotes[noteId] = true;
-                document.getElementById('notes-badge').classList.remove('hidden');
-                showToast('📓 已收錄新知識到「偵探筆記」！');
+        function addInventoryItem(item) {
+            if (!state.inventory.find(i => i.id === item.id)) {
+                state.inventory.push(item);
+                document.getElementById('bag-count').textContent = state.inventory.length;
             }
         }
 
-        function unlockChar(charId) {
-            state.unlockedChars[charId] = true;
+        function removeInventoryItem(itemId) {
+            state.inventory = state.inventory.filter(i => i.id !== itemId);
+            document.getElementById('bag-count').textContent = state.inventory.length;
         }
 
-        function openClueSheet() {
+        function openBackpackModal() {
+            const listHtml = state.inventory.length === 0
+                ? `<p class="text-center text-inkLight py-4">背包目前空空的，隨著探險會收集到重要道具喔！</p>`
+                : state.inventory.map(item => `
+                    <div class="bg-paper p-3 rounded-xl border border-tealInk/25 flex items-center gap-3">
+                        <div class="text-3xl">${item.icon}</div>
+                        <div>
+                            <div class="font-bold text-tealInk text-base">${item.name}</div>
+                            <div class="text-sm text-inkLight">${item.desc}</div>
+                        </div>
+                    </div>
+                `).join('');
             openVnModal(`
-                <div class="space-y-4">
+                <div class="space-y-3.5">
                     <div class="flex items-center justify-between border-b-2 border-paperDark pb-2">
-                        <span class="font-serif-title text-xl font-bold text-forest">📜 隨身線索卡</span>
-                        <button onclick="closeVnModal()" class="text-wood font-bold text-lg px-2">✕</button>
+                        <span class="font-serif-title text-xl font-bold text-tealInk">🎒 偵探隨身背包</span>
+                        <button onclick="closeVnModal()" class="text-inkLight font-bold text-xl px-2">✕</button>
                     </div>
-                    <div class="bg-[#F9F3E3] p-4 rounded-xl border border-wood/30 text-base text-ink space-y-2.5">
-                        <p><strong>神秘來信提示：</strong><br>去臺東舊站旁的麵攤找阿霞姐。若她問起今晚的去處，對上暗號——<span class="text-crimson font-bold">「我們今晚先別急著回家」</span>。</p>
-                        ${state.currentAct === 'act2' ? `<p class="pt-2 border-t border-wood/20"><strong>阿霞姐的線索：</strong><br>委託人在<strong>公東教堂</strong>的<strong>長椅</strong>留了下一步紙條，先去找錫質平神父打聽吧！</p>` : ''}
-                    </div>
-                    <button onclick="closeVnModal()" class="w-full py-3 bg-forest text-paper font-bold text-lg rounded-xl">回到現場</button>
+                    <div class="space-y-2.5">${listHtml}</div>
+                    <button onclick="closeVnModal()" class="w-full py-3 bg-tealInk text-paper font-bold text-lg rounded-xl">關閉背包</button>
                 </div>
             `);
         }
 
+        // 章節快速切換選單 (方便課堂 Demo 或旅途手動解鎖)
+        function openChapterSelectModal() {
+            const chapters = [
+                { num: 1, title: 'Day 1・臺東舊站（阿霞姐的麵攤）' },
+                { num: 2, title: 'Day 1・公東教堂（錫質平神父）' },
+                { num: 3, title: 'Day 2・都蘭新東糖廠（阿美族青年）' },
+                { num: 4, title: 'Day 2・東河橋（對峙與鄭正成）' },
+                { num: 5, title: 'Day 2・泰源幽谷（鄭金河的託付）' },
+                { num: 6, title: 'Day 2・原泰源監獄（柯旗化與還原全貌）' }
+            ];
+            openVnModal(`
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b-2 border-paperDark pb-2">
+                        <span class="font-serif-title text-xl font-bold text-tealInk">📋 章節快速選擇 / 手動解鎖</span>
+                        <button onclick="closeVnModal()" class="text-inkLight font-bold text-xl px-2">✕</button>
+                    </div>
+                    <p class="text-sm text-inkLight">點擊任一景點即可直接開始該站的「車上預習」與互動劇情：</p>
+                    <div class="space-y-2">
+                        ${chapters.map(c => `
+                            <button onclick="enterAct(${c.num})" class="w-full py-3 px-3.5 text-left rounded-xl border-2 border-tealInk/30 bg-paper hover:bg-paperDark font-bold text-base text-ink flex items-center justify-between">
+                                <span>${state.completedActs[c.num] ? '💮' : '📍'} ${c.title}</span>
+                                <span class="text-xs bg-tealInk text-paper px-2 py-0.5 rounded-full">前往</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `);
+        }
+
+        // 階段 1：車上預習 (舊報紙頭版)
+        const PREVIEW_NEWS = {
+            1: {
+                date: '中華民國 59 年 2 月・臺東版',
+                headline: '窄軌小火車搖進後山：1970 年代的臺東舊站',
+                body: '在還沒有南迴鐵路、花東線仍是 762 公釐窄軌小火車的 1970 年代，臺東就像遠在天邊的後山。當年許多政治犯與探監家屬，都得搭著漫長搖晃的小火車抵達臺東舊站，再轉車前往東海岸或漁港。',
+                photoType: 'station',
+                photoUrl: ASSETS.bgStation,
+                caption: '臺東舊站月台（今臺東鐵道藝術村）'
+            },
+            2: {
+                date: '中華民國 59 年 2 月・文教專欄',
+                headline: '清水模裡的人性微光：瑞士神父與公東教堂',
+                body: '1960 年完工的公東高工聖堂大樓，由瑞士白冷會錫質平神父籌建。在戒嚴與物資匱乏的年代，外籍神父來到偏鄉創校，教導原住民與弱勢青年木工等一技之長，用教育守護人的尊嚴。',
+                photoType: 'chapel',
+                photoUrl: ASSETS.bgChapel,
+                caption: '公東教堂清水模外觀（參觀須預約）'
+            },
+            3: {
+                date: '中華民國 59 年 2 月 15 日・東海岸快報',
+                headline: '山海之間的都蘭糖廠：風聲鶴唳的第七天',
+                body: '沿著台 11 線北上來到擁有深厚阿美族文化的都蘭。1970 年 2 月 15 日，距離大年初三（2/8）山裡監獄爆發大事已過了七天，軍方展開「泰源演習」大搜捕，平靜的糖廠氣氛格外緊繃。',
+                photoType: 'dulan',
+                photoUrl: null,
+                caption: '都蘭新東糖廠與太平洋海岸'
+            },
+            4: {
+                date: '中華民國 59 年 2 月 15 日・交通管制',
+                headline: '跨過東河橋：從開闊海線轉入封閉山谷',
+                body: '橫臥在馬武窟溪上的東河橋，是從太平洋轉進海岸山脈內陸盆地的唯一咽喉。站在橋邊往山裡看，就能明白為何當年的監獄會選在泰源——四周山壁包圍、易守難攻。',
+                photoType: 'bridge',
+                photoUrl: null,
+                caption: '東河橋與馬武窟溪河谷地形'
+            },
+            5: {
+                date: '中華民國 59 年 2 月 15 日・山區現場',
+                headline: '泰源幽谷：六萬大軍圍捕下的險峻盆地',
+                body: '沿著台 23 線深入泰源幽谷，兩岸山壁高聳、溪流切穿山脈。2 月 8 日泰源事件爆發後，起義失敗的六名外役政治犯逃入附近山區，面對逾六萬名軍警民的嚴密封山搜捕。',
+                photoType: 'valley',
+                photoUrl: null,
+                caption: '泰源幽谷險峻山壁觀察點'
+            },
+            6: {
+                date: '中華民國 59 年 2 月 15 日・歷史現場',
+                headline: '原泰源感訓監獄：震撼高層的起義核心',
+                body: '這座藏在山谷裡的監獄（今泰源技能訓練所，2022 年公告為不義遺址），正是 1970 年泰源事件的發生地。因現仍為矯正機關不可入內，旅人於外圍公共空間致意解說即可。',
+                photoType: 'prison',
+                photoUrl: null,
+                caption: '原泰源感訓監獄外圍意象'
+            }
+        };
+
+        function showCarPreview(actNum, onStartExplore) {
+            const n = PREVIEW_NEWS[actNum];
+            openVnModal(`
+                <div class="space-y-3.5 relative">
+                    <div class="flex items-center justify-between text-xs font-bold text-inkLight">
+                        <span>📰 車上預習（2 分鐘）</span>
+                        <span>${n.date}</span>
+                    </div>
+                    <div class="newspaper-rule py-1.5 text-center">
+                        <div class="font-serif-title text-xl font-black text-ink tracking-wide">${n.headline}</div>
+                    </div>
+                    <div class="photo-frame mx-auto max-w-[290px] relative">
+                        <div class="washi-tape -top-2.5 left-1/2 -translate-x-1/2 rotate-1"></div>
+                        <div class="h-36 overflow-hidden rounded-sm bg-paperDark">
+                            ${n.photoUrl
+                                ? `<img src="${n.photoUrl}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML=getSvgBackground('${n.photoType}')">`
+                                : getSvgBackground(n.photoType)}
+                        </div>
+                        <div class="text-center text-xs font-bold text-inkLight mt-1.5">${n.caption}</div>
+                    </div>
+                    <p class="text-base text-ink leading-relaxed bg-paper p-3 rounded-xl border border-tealInk/20">${n.body}</p>
+                    <div class="flex gap-2">
+                        <button onclick="speakText('${n.headline}。${n.body}')" class="px-4 py-3 bg-mustard hover:bg-mustardLight text-ink font-bold text-base rounded-xl shrink-0">
+                            🔊 朗讀
+                        </button>
+                        <button id="start-explore-btn" class="flex-1 py-3 bg-tealInk hover:bg-tealLight text-paper font-bold text-lg rounded-xl shadow-md">
+                            📍 抵達景點，開始探索
+                        </button>
+                    </div>
+                </div>
+            `);
+            document.getElementById('start-explore-btn').onclick = () => {
+                closeVnModal();
+                onStartExplore();
+            };
+        }
+
+        // 階段 3：回收檔案與蓋郵戳動畫
+        const STAMP_INFO = {
+            1: { place: '臺東舊站', date: '1970.02.14', clue: '窄軌火車與〈今天不回家〉暗號', nextText: '⛪ 前往下一站：公東教堂' },
+            2: { place: '公東教堂', date: '1970.02.14', clue: '錫質平神父與牆壁邊長椅字條', nextText: '🌅 進入 Day 2：都蘭新東糖廠' },
+            3: { place: '都蘭糖廠', date: '1970.02.15', clue: '2/8 起義與 6 萬人搜捕真相', nextText: '🌉 前往下一站：東河橋' },
+            4: { place: '東河橋', date: '1970.02.15', clue: '衛兵賴在協助與鄭正成的心結', nextText: '⛰️ 前往下一站：泰源幽谷' },
+            5: { place: '泰源幽谷', date: '1970.02.15', clue: '鄭金河與五人一肩扛責的約定', nextText: '🏛️ 前往終點站：原泰源監獄外圍' },
+            6: { place: '泰源監獄', date: '1970.02.15', clue: '柯旗化見證與 1972 綠島移監伏筆', nextText: '📌 查看完整紅線案情板' }
+        };
+
+        function showArchiveRecovery(actNum) {
+            state.completedActs[actNum] = true;
+            document.getElementById('board-badge').classList.remove('hidden');
+            document.getElementById('notes-badge').classList.remove('hidden');
+            const s = STAMP_INFO[actNum];
+
+            openVnModal(`
+                <div class="space-y-4 text-center">
+                    <span class="inline-block bg-tealInk text-paper text-xs font-bold px-3 py-1 rounded-full">階段 3：回收檔案與蓋章</span>
+                    <h3 class="font-serif-title text-2xl font-bold text-tealInk">檔案已歸檔！</h3>
+                    <div class="flex justify-center py-2">
+                        <div class="postmark-circle">
+                            <span class="text-xs tracking-widest">臺東後山</span>
+                            <span class="text-lg my-0.5">${s.place}</span>
+                            <span class="text-xs">${s.date}</span>
+                        </div>
+                    </div>
+                    <div class="bg-paper p-3.5 rounded-xl border border-tealInk/25 text-left space-y-1.5 text-base">
+                        <div>✅ 已蓋印收進<strong>「偵探筆記・郵戳護照」</strong></div>
+                        <div>📌 已貼上<strong>「案情板」</strong>並以磚紅毛線連結：<span class="text-brick font-bold">${s.clue}</span></div>
+                    </div>
+                    <button onclick="${actNum < 6 ? `enterAct(${actNum + 1})` : `closeVnModal(); switchTab('board');`}" class="w-full py-3.5 bg-brick hover:bg-brickLight text-paper font-bold text-xl rounded-2xl shadow-md">
+                        ${s.nextText}
+                    </button>
+                </div>
+            `);
+        }
+
+        function enterAct(actNum) {
+            closeVnModal();
+            state.currentAct = actNum;
+            document.getElementById('vn-prologue-layer').classList.add('hidden');
+            document.getElementById('vn-top-hud').classList.remove('hidden');
+            document.getElementById('vn-sprite-layer').classList.remove('hidden');
+            document.getElementById('vn-dialogue-layer').classList.remove('hidden');
+
+            if (actNum === 1) runAct1();
+            else if (actNum === 2) runAct2();
+            else if (actNum === 3) runAct3();
+            else if (actNum === 4) runAct4();
+            else if (actNum === 5) runAct5();
+            else if (actNum === 6) runAct6();
+        }
+
         /* =========================================================
-           4. 劇情流程：序幕 → 第一幕 (臺東舊站) → 第二幕 (公東教堂)
+           5. 序幕 + Day 1 (第 1~2 幕) 完整劇情與小遊戲
         ========================================================= */
         function openMysteryLetter() {
             const input = document.getElementById('player-name-input');
@@ -592,90 +1002,71 @@
             openVnModal(`
                 <div class="space-y-4">
                     <div class="flex items-center justify-between border-b-2 border-paperDark pb-2">
-                        <span class="font-serif-title text-xl font-bold text-crimson">📜 神秘委託信</span>
-                        <span class="text-sm text-wood">1970 年 2 月</span>
+                        <span class="font-serif-title text-xl font-bold text-brick">📜 匿名委託信</span>
+                        <span class="text-xs font-bold text-inkLight">1970 年 2 月</span>
                     </div>
-                    <div class="bg-[#F9F3E3] p-4 rounded-xl border border-wood/30 font-serif-title text-[18px] leading-relaxed text-ink space-y-3">
+                    <div class="bg-paper p-4 rounded-xl border border-tealInk/25 font-serif-title text-[18px] leading-relaxed text-ink space-y-3">
                         <p><strong>${state.playerName} 您好：</strong></p>
-                        <p>聽說後山最近出了大事，報紙卻隻字未提。請先去<strong>「臺東舊站」</strong>旁的麵攤找<strong>「阿霞姐」</strong>，她會告訴你第一步該怎麼走。</p>
-                        <p class="bg-crimson/10 p-3 rounded-lg border-l-4 border-crimson text-base font-sans">
-                            若她問起今晚的去處，別忘了對上暗號——告訴她<strong class="text-crimson">「我們今晚先別急著回家」</strong>，她就會明白是自己人。
-                        </p>
-                        <p class="text-right text-wood text-base">—— 一位不願具名的委託人</p>
+                        <p>聽說後山最近出了大事，報紙隻字未提。請先去<strong>「臺東舊站」</strong>旁找賣陽春麵的<strong>「阿霞姐」</strong>，點碗麵後，記得跟她說<strong class="text-brick">「我們今晚先別急著回家」</strong>，她就會告訴你下一步。</p>
+                        <p class="text-right text-inkLight text-base">—— 一位被困在山裡的委託人</p>
                     </div>
-                    <button onclick="startAct1()" class="w-full py-3.5 bg-forest hover:bg-forestLight text-paper font-bold text-xl rounded-2xl shadow-md">
-                        🚂 前往第一站：臺東舊站
+                    <button onclick="enterAct(1)" class="w-full py-3.5 bg-tealInk hover:bg-tealLight text-paper font-bold text-xl rounded-2xl shadow-md">
+                        🚂 前往 Day 1 第一站：臺東舊站
                     </button>
                 </div>
             `);
         }
 
         /* -------------------- 第一幕：臺東舊站 -------------------- */
-        function startAct1() {
-            closeVnModal();
-            state.currentAct = 'act1';
-            document.getElementById('vn-prologue-layer').classList.add('hidden');
-            document.getElementById('vn-top-hud').classList.remove('hidden');
-            document.getElementById('vn-sprite-layer').classList.remove('hidden');
-            document.getElementById('vn-dialogue-layer').classList.remove('hidden');
-
-            document.getElementById('vn-bg-img').src = ASSETS.bgStation;
+        function runAct1() {
             document.getElementById('vn-location-badge').textContent = 'Day 1｜臺東舊站';
-            applyCharacterSprite('axia');
-
-            playDialogueQueue([
-                { speaker: '旁白', text: '1970 年 2 月，你搭著漫長搖晃的 762mm 窄軌小火車，終於抵達了臺東舊站月台。' },
-                { speaker: '阿霞姐', text: '「{PLAYER}，剛下火車喔？來吃碗熱騰騰的陽春麵吧！不過先考考你，這年頭一碗陽春麵要多少錢？」' }
-            ], () => showMiniGame1Modal());
+            setStageBackground('station', ASSETS.bgStation);
+            setCharacterSprite('axia');
+            showCarPreview(1, () => {
+                playDialogueQueue([
+                    { speaker: '旁白', char: 'axia', text: '搖晃的窄軌小火車鳴笛進站，月台旁飄來陣陣陽春麵的熱氣。' },
+                    { speaker: '阿霞姐', char: 'axia', text: '「{PLAYER}，剛下火車喔？來吃碗熱騰騰的陽春麵！先考考你，1970 年代一碗陽春麵多少錢？」' }
+                ], () => showMiniGame1());
+            });
         }
 
-        // 小遊戲 1：陽春麵估價儀表板 (中央彈窗)
-        function showMiniGame1Modal() {
+        function showMiniGame1() {
             openVnModal(`
-                <div class="space-y-4 text-center">
-                    <span class="inline-block bg-wood text-paper text-sm font-bold px-3 py-1 rounded-full">小遊戲 1：1970 陽春麵估價</span>
-                    <h3 class="font-serif-title text-xl font-bold text-forest">猜猜 1970 年代一碗陽春麵多少錢？</h3>
-                    
-                    <div class="relative max-w-[270px] mx-auto">
+                <div class="space-y-3.5 text-center">
+                    <span class="inline-block bg-tealInk text-paper text-xs font-bold px-3 py-1 rounded-full">小遊戲 1：陽春麵估價儀表板</span>
+                    <h3 class="font-serif-title text-xl font-bold text-tealInk">拉動指針猜猜 1970 年代陽春麵價格</h3>
+                    <div class="relative max-w-[260px] mx-auto">
                         <svg viewBox="0 0 300 165" class="w-full h-auto">
-                            <path d="M 30 140 A 120 120 0 0 1 270 140" fill="none" stroke="#E5DEC9" stroke-width="22" stroke-linecap="round"/>
-                            <path d="M 30 140 A 120 120 0 0 1 270 140" fill="none" stroke="#5E4632" stroke-width="3" stroke-dasharray="6 10"/>
-                            <text x="18" y="158" fill="#5E4632" font-size="14" font-weight="bold">1元</text>
-                            <text x="150" y="16" text-anchor="middle" fill="#5E4632" font-size="14" font-weight="bold">25元</text>
-                            <text x="262" y="158" fill="#5E4632" font-size="14" font-weight="bold">50元</text>
+                            <path d="M 30 140 A 120 120 0 0 1 270 140" fill="none" stroke="#E7DEC9" stroke-width="22" stroke-linecap="round"/>
+                            <path d="M 30 140 A 120 120 0 0 1 270 140" fill="none" stroke="#2E5B62" stroke-width="3" stroke-dasharray="6 10"/>
+                            <text x="18" y="158" fill="#2A241E" font-size="14" font-weight="bold">1元</text>
+                            <text x="150" y="16" text-anchor="middle" fill="#2A241E" font-size="14" font-weight="bold">25元</text>
+                            <text x="262" y="158" fill="#2A241E" font-size="14" font-weight="bold">50元</text>
                             <g id="gauge-needle">
-                                <polygon points="145,140 155,140 150,35" fill="#9B3B2E"/>
-                                <circle cx="150" cy="140" r="12" fill="#233F34" stroke="#FCF8EE" stroke-width="3"/>
+                                <polygon points="145,140 155,140 150,35" fill="#B5493A"/>
+                                <circle cx="150" cy="140" r="12" fill="#2E5B62" stroke="#FAF6EC" stroke-width="3"/>
                             </g>
                         </svg>
-                        <div class="text-3xl font-serif-title font-bold text-crimson -mt-3">
+                        <div class="text-3xl font-serif-title font-bold text-brick -mt-3">
                             <span id="noodle-price-display">${state.noodlePrice}</span> <span class="text-lg text-ink">元</span>
                         </div>
                     </div>
-
-                    <div class="flex items-center gap-3 pt-1">
-                        <button onclick="adjustNoodlePrice(-1)" class="w-12 h-12 shrink-0 rounded-xl bg-paperDark hover:bg-wood hover:text-paper font-bold text-2xl border-2 border-wood/40">－</button>
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="setNoodlePrice(state.noodlePrice - 1)" class="w-12 h-12 shrink-0 rounded-xl bg-paperDark font-bold text-2xl border-2 border-tealInk/30">－</button>
                         <input id="noodle-slider" type="range" min="1" max="50" value="${state.noodlePrice}" oninput="setNoodlePrice(this.value)" class="vintage-slider">
-                        <button onclick="adjustNoodlePrice(1)" class="w-12 h-12 shrink-0 rounded-xl bg-paperDark hover:bg-wood hover:text-paper font-bold text-2xl border-2 border-wood/40">＋</button>
+                        <button onclick="setNoodlePrice(state.noodlePrice + 1)" class="w-12 h-12 shrink-0 rounded-xl bg-paperDark font-bold text-2xl border-2 border-tealInk/30">＋</button>
                     </div>
-
-                    <div id="game1-feedback" class="hidden p-2.5 rounded-xl font-bold text-base bg-crimson/10 text-crimson"></div>
-
-                    <button onclick="checkNoodlePrice()" class="w-full py-3.5 bg-forest hover:bg-forestLight text-paper font-bold text-xl rounded-2xl shadow-md">
-                        確認價格
-                    </button>
+                    <div id="game1-fb" class="hidden p-2 rounded-xl font-bold text-sm bg-brick/10 text-brick"></div>
+                    <button onclick="checkMiniGame1()" class="w-full py-3.5 bg-tealInk text-paper font-bold text-xl rounded-2xl shadow">確認價格</button>
                 </div>
             `);
             updateGaugeNeedle(state.noodlePrice);
         }
 
         function updateGaugeNeedle(val) {
-            const needle = document.getElementById('gauge-needle');
-            if (!needle) return;
-            const deg = -90 + ((val - 1) / 49) * 180;
-            needle.style.transform = `rotate(${deg}deg)`;
+            const el = document.getElementById('gauge-needle');
+            if (el) el.style.transform = `rotate(${-90 + ((val - 1) / 49) * 180}deg)`;
         }
-
         function setNoodlePrice(val) {
             state.noodlePrice = Math.max(1, Math.min(50, parseInt(val, 10) || 1));
             const d = document.getElementById('noodle-price-display');
@@ -684,555 +1075,702 @@
             if (s) s.value = state.noodlePrice;
             updateGaugeNeedle(state.noodlePrice);
         }
-
-        function adjustNoodlePrice(delta) {
-            setNoodlePrice(state.noodlePrice + delta);
-        }
-
-        function checkNoodlePrice() {
-            const fb = document.getElementById('game1-feedback');
-            if (state.noodlePrice < 3) {
+        function checkMiniGame1() {
+            const fb = document.getElementById('game1-fb');
+            if (state.noodlePrice < 3 || state.noodlePrice > 5) {
                 fb.classList.remove('hidden');
-                fb.textContent = '阿霞姐笑說：「哎唷太便宜了啦，我要虧本囉！再往右拉一點！」';
-            } else if (state.noodlePrice > 5) {
-                fb.classList.remove('hidden');
-                fb.textContent = '阿霞姐搖頭：「1970 年代沒這麼貴啦，再往左拉一點試試看！」';
+                fb.textContent = state.noodlePrice < 3 ? '太便宜啦我要虧本囉！再往右拉一點！' : '1970 年代沒這麼貴啦！往左拉到 3～5 元試試！';
             } else {
                 closeVnModal();
-                unlockNote('noodle');
                 playDialogueQueue([
-                    { speaker: '阿霞姐', text: '「內行喔！現在正值『家庭即工廠』的年代，一碗陽春麵只要 3 到 5 塊錢。」' },
-                    { speaker: '阿霞姐', text: '「（壓低聲音）看你不像普通遊客，是那個人叫你來的吧？那你說說看，最近紅遍大街小巷、卻被新聞局禁掉的是哪首歌？」' }
-                ], () => showMiniGame2Modal());
+                    { speaker: '阿霞姐', text: '「內行喔！1970 年代一碗陽春麵只要 3 到 5 塊錢。對了，看你不像遊客，說說看現在最紅、卻被新聞局禁掉的是哪首歌？」' }
+                ], () => showMiniGame2());
             }
         }
 
-        // 小遊戲 2：對暗號 (中央彈窗)
-        function showMiniGame2Modal() {
+        function showMiniGame2() {
             openVnModal(`
-                <div class="space-y-3.5 text-center">
-                    <span class="inline-block bg-wood text-paper text-sm font-bold px-3 py-1 rounded-full">小遊戲 2：對上神秘暗號</span>
-                    <h3 class="font-serif-title text-xl font-bold text-forest">選出正確的 1970 年代流行禁歌</h3>
-                    <p class="text-sm text-inkLight">提示：回想信紙裡寫的「我們今晚先別急著回家」</p>
-                    <div class="grid grid-cols-1 gap-2.5 pt-1">
-                        <button onclick="checkSecretSong('wang')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-wood/30 bg-white hover:bg-paperDark font-bold text-lg text-ink flex justify-between items-center">
-                            <span>🎵 〈望春風〉</span><span class="text-xs text-wood">點選</span>
-                        </button>
-                        <button onclick="checkSecretSong('home')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-wood/30 bg-white hover:bg-paperDark font-bold text-lg text-ink flex justify-between items-center">
-                            <span>🎵 〈今天不回家〉</span><span class="text-xs text-wood">點選</span>
-                        </button>
-                        <button onclick="checkSecretSong('moon')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-wood/30 bg-white hover:bg-paperDark font-bold text-lg text-ink flex justify-between items-center">
-                            <span>🎵 〈月亮代表我的心〉</span><span class="text-xs text-wood">點選</span>
-                        </button>
+                <div class="space-y-3 text-center">
+                    <span class="inline-block bg-tealInk text-paper text-xs font-bold px-3 py-1 rounded-full">小遊戲 2：對上神秘暗號</span>
+                    <h3 class="font-serif-title text-xl font-bold text-tealInk">選出正確的 1970 年代流行禁歌</h3>
+                    <p class="text-sm text-inkLight">提示：回想信紙寫的「我們今晚先別急著回家」</p>
+                    <div class="space-y-2.5">
+                        <button onclick="checkMiniGame2('a')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/25 bg-white font-bold text-lg">🎵 〈望春風〉</button>
+                        <button onclick="checkMiniGame2('b')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/25 bg-white font-bold text-lg">🎵 〈今天不回家〉</button>
+                        <button onclick="checkMiniGame2('c')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/25 bg-white font-bold text-lg">🎵 〈月亮代表我的心〉</button>
                     </div>
-                    <div id="game2-feedback" class="hidden p-2.5 rounded-xl font-bold text-base bg-crimson/10 text-crimson"></div>
+                    <div id="game2-fb" class="hidden p-2 rounded-xl font-bold text-sm bg-brick/10 text-brick"></div>
                 </div>
             `);
         }
-
-        function checkSecretSong(choice) {
-            if (choice === 'home') {
+        function checkMiniGame2(ans) {
+            if (ans === 'b') {
                 closeVnModal();
-                unlockNote('song');
-                unlockChar('axia');
+                state.unlockedChars.axia = true;
                 playDialogueQueue([
-                    { speaker: '阿霞姐', text: '「哈哈，對上暗號了！〈今天不回家〉現在管很嚴，但大家私底下都在哼呢。來，坐下來邊吃麵邊聊吧！」' }
-                ], () => showAct1ChoiceModal());
+                    { speaker: '阿霞姐', text: '「哈哈，對上暗號了！〈今天不回家〉雖然被禁，大家私底下都在哼呢！坐下吃麵吧。」' }
+                ], () => {
+                    openVnModal(`
+                        <div class="space-y-3">
+                            <div class="text-center font-serif-title text-xl font-bold text-tealInk">💬 想跟阿霞姐聊些什麼？</div>
+                            <button onclick="finishAct1Choice('train')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">「這窄軌火車坐得我骨頭都散了！」</button>
+                            <button onclick="finishAct1Choice('mood')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">「聽說這幾天車站氣氛怪怪的？」</button>
+                        </div>
+                    `);
+                });
             } else {
-                const fb = document.getElementById('game2-feedback');
+                const fb = document.getElementById('game2-fb');
                 fb.classList.remove('hidden');
-                fb.textContent = '不對喔！再回想一下神秘信紙裡的小提示：「我們今晚先別急著回家」～';
+                fb.textContent = '不對喔！再回想一下「我們今晚先別急著回家」～';
             }
         }
-
-        // 第一幕短選項互動 (中央彈窗)
-        function showAct1ChoiceModal() {
-            openVnModal(`
-                <div class="space-y-3.5">
-                    <div class="text-center">
-                        <span class="inline-block bg-forest text-paper text-sm font-bold px-3 py-1 rounded-full">💬 對話選項</span>
-                        <h3 class="font-serif-title text-xl font-bold text-forest mt-1.5">你想跟阿霞姐聊些什麼？</h3>
-                    </div>
-                    <button onclick="chooseAct1Dialogue('train')" class="w-full py-4 px-4 text-left rounded-xl border-2 border-wood/40 bg-white hover:bg-paperDark font-bold text-lg text-ink">
-                        「這窄軌火車坐得我骨頭都散了！」
-                    </button>
-                    <button onclick="chooseAct1Dialogue('station')" class="w-full py-4 px-4 text-left rounded-xl border-2 border-wood/40 bg-white hover:bg-paperDark font-bold text-lg text-ink">
-                        「聽說這幾天車站氣氛怪怪的？」
-                    </button>
-                </div>
-            `);
-        }
-
-        function chooseAct1Dialogue(choice) {
+        function finishAct1Choice(type) {
             closeVnModal();
-            unlockNote('station');
-            const reaction = choice === 'train'
-                ? '「哈哈，現在還沒南迴鐵路，花東線又是 762 公釐的窄軌小火車，大家來後山都是這樣顛簸搖過來的啦！」'
-                : '「噓！戒嚴時期別亂打聽。不過最近確實常看到神色緊張的陌生人，還有許多遠道而來探監的家屬……」';
-
+            const reply = type === 'train'
+                ? '「現在還沒南迴鐵路，花東線又是窄軌小火車，連遠道來探監的家屬都是這樣一路搖過來的。」'
+                : '「噓！戒嚴時期別亂打聽，不過最近確實多了不少神色緊張的陌生面孔。」';
             playDialogueQueue([
-                { speaker: '阿霞姐', text: reaction },
-                { speaker: '阿霞姐', text: '「車站人多嘴雜，委託人交代我請你去<strong>『公東教堂』</strong>找一位瑞士神父，還說他留了個東西在<strong>長椅</strong>那邊，你去問問看吧！」' }
-            ], () => showChapelUnlockModal());
-        }
-
-        // 景點解鎖卡：公東教堂
-        function showChapelUnlockModal() {
-            openVnModal(`
-                <div class="space-y-4">
-                    <div class="text-center">
-                        <span class="postmark text-sm mb-1.5">下一站地點解鎖</span>
-                        <h3 class="font-serif-title text-2xl font-bold text-forest">公東教堂（公東高工聖堂大樓）</h3>
-                    </div>
-                    <div class="bg-paperDark/60 p-4 rounded-xl text-base text-ink space-y-2">
-                        <p>這棟外觀像清水模藝術品的建築，是 1960 年由瑞士白冷會神父籌建、瑞士建築師設計的教堂。走進頂樓聖堂，陽光透過彩色玻璃灑落，氣氛非常平靜莊嚴。</p>
-                        <p class="text-crimson font-bold text-sm">⚠️ 貼心提醒：實際造訪須提前向校方預約導覽；教堂無電梯需爬樓梯至頂樓，請留意長輩體力。</p>
-                    </div>
-                    <button onclick="startAct2()" class="w-full py-3.5 bg-forest hover:bg-forestLight text-paper font-bold text-xl rounded-2xl shadow-md">
-                        ⛪ 我已抵達公東教堂（手動解鎖下一幕）
-                    </button>
-                </div>
-            `);
+                { speaker: '阿霞姐', text: reply },
+                { speaker: '阿霞姐', text: '「車站人多嘴雜，委託人請你去<strong>『公東教堂』</strong>找瑞士神父，線索藏在頂樓聖堂的<strong>長椅</strong>上！」' }
+            ], () => showArchiveRecovery(1));
         }
 
         /* -------------------- 第二幕：公東教堂 -------------------- */
-        function startAct2() {
-            closeVnModal();
-            state.currentAct = 'act2';
-            document.getElementById('vn-bg-img').src = ASSETS.bgChapel;
+        function runAct2() {
             document.getElementById('vn-location-badge').textContent = 'Day 1｜公東教堂';
-            applyCharacterSprite('father');
-
-            playDialogueQueue([
-                { speaker: '旁白', text: '你來到公東高工，眼前這棟清水模建築在藍天下格外莊嚴。迎面走來一位面容慈祥的長者，正是創校的錫質平神父。' },
-                { speaker: '錫質平神父', text: '「歡迎來到公東高工，{PLAYER}。外頭太陽大，先喝杯茶、感受一下這裡的光影吧！」' }
-            ], () => showAct2ChoiceModal());
+            setStageBackground('chapel', ASSETS.bgChapel);
+            setCharacterSprite('father');
+            showCarPreview(2, () => {
+                playDialogueQueue([
+                    { speaker: '錫質平神父', char: 'father', text: '「歡迎來到公東高工，{PLAYER}！外面太陽大，先感受一下這棟清水模建築的平靜吧。」' }
+                ], () => {
+                    openVnModal(`
+                        <div class="space-y-3">
+                            <div class="text-center font-serif-title text-xl font-bold text-tealInk">💬 與錫質平神父對話</div>
+                            <button onclick="act2AfterChoice('edu')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">「神父，您為何遠從瑞士來臺東辦學校？」</button>
+                            <button onclick="act2AfterChoice('peace')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">「外面戒嚴氣氛好緊繃，這裡卻很安靜。」</button>
+                        </div>
+                    `);
+                });
+            });
         }
-
-        // 第二幕短選項互動
-        function showAct2ChoiceModal() {
-            openVnModal(`
-                <div class="space-y-3.5">
-                    <div class="text-center">
-                        <span class="inline-block bg-forest text-paper text-sm font-bold px-3 py-1 rounded-full">💬 對話選項</span>
-                        <h3 class="font-serif-title text-xl font-bold text-forest mt-1.5">跟錫質平神父聊聊天</h3>
-                    </div>
-                    <button onclick="chooseAct2Dialogue('mission')" class="w-full py-4 px-4 text-left rounded-xl border-2 border-wood/40 bg-white hover:bg-paperDark font-bold text-lg text-ink">
-                        「神父，您為什麼大老遠從瑞士來臺東辦學校？」
-                    </button>
-                    <button onclick="chooseAct2Dialogue('peace')" class="w-full py-4 px-4 text-left rounded-xl border-2 border-wood/40 bg-white hover:bg-paperDark font-bold text-lg text-ink">
-                        「外面戒嚴氣氛這麼緊繃，這裡卻好平靜。」
-                    </button>
-                </div>
-            `);
-        }
-
-        function chooseAct2Dialogue(choice) {
+        function act2AfterChoice(type) {
             closeVnModal();
-            unlockChar('father');
-            const reaction = choice === 'mission'
-                ? '「我們白冷會神父來到後山，看到原住民和偏鄉孩子都很聰明善良，只想教他們木工等一技之長，用教育守住人的尊嚴。」'
-                : '「大環境或許讓人不安，但我們希望這棟大樓能成為孩子們安心學習、沉澱心靈的地方。」';
-
+            state.unlockedChars.father = true;
+            const reply = type === 'edu'
+                ? '「看到偏鄉與原住民孩子很善良聰明，我們想教他們木工等一技之長，用教育守住人的尊嚴。」'
+                : '「大環境或許讓人不安，但我們希望這棟大樓成為孩子們安心學習、沉澱心靈的地方。」';
             playDialogueQueue([
-                { speaker: '錫質平神父', text: reaction },
-                { speaker: '錫質平神父', text: '「對了，既然你是偵探，我也想考考你的觀察力！你看看身後這棟清水模大樓，它把三種空間疊在一起，你猜猜看它們分別在哪一層？」' }
-            ], () => showMiniGame3Modal());
+                { speaker: '錫質平神父', text: reply },
+                { speaker: '錫質平神父', text: '「既然你是偵探，我也想考考你的觀察力！這棟大樓把三種空間疊在一起，你猜猜它們分別在哪一層？」' }
+            ], () => showMiniGame3());
         }
 
-        // 小遊戲 3：公東教堂建築構造排列 (中央彈窗，呼應 image_8676e5.jpg)
-        function showMiniGame3Modal() {
-            const labelsMap = {
-                chapel: '⛪ 頂樓教堂',
-                dorm: '🛏️ 學生宿舍',
-                factory: '🪚 實習工廠'
-            };
-            const usedCards = Object.values(state.floorSlots);
-
+        function showMiniGame3() {
+            const map = { chapel: '⛪ 頂樓教堂', dorm: '🛏️ 學生宿舍', factory: '🪚 實習工廠' };
+            const used = Object.values(state.floorSlots);
             openVnModal(`
-                <div class="space-y-3.5">
+                <div class="space-y-3">
                     <div class="text-center">
-                        <span class="inline-block bg-wood text-paper text-sm font-bold px-3 py-1 rounded-full">小遊戲 3：公東教堂構造排列</span>
-                        <p class="text-sm text-inkLight mt-1">先點選下方「空間卡片」，再點選建築對應樓層放入！</p>
+                        <span class="inline-block bg-tealInk text-paper text-xs font-bold px-3 py-1 rounded-full">小遊戲 3：教堂外觀構造排列</span>
+                        <p class="text-sm text-inkLight mt-1">先點下方卡片，再點選對應樓層放入！</p>
                     </div>
-
-                    <!-- 呼應實景照片的三層構造示意圖 -->
-                    <div class="bg-[#E8E2D5] p-3 rounded-2xl border-2 border-wood/40 space-y-2">
-                        <!-- 頂層：白色十字架與彩色小窗 -->
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-20 shrink-0 text-center text-xs font-bold text-wood bg-paper p-2 rounded-lg border border-wood/20">
-                                <div class="text-lg">✝️🌈</div>頂樓小窗
-                            </div>
-                            <button onclick="clickFloorSlot('top')" class="flex-1 py-3.5 px-3 rounded-xl border-2 border-dashed font-bold text-base transition-all ${state.floorSlots.top ? 'bg-forest text-paper border-forest' : (state.selectedCard ? 'bg-crimson/10 border-crimson text-crimson animate-pulse' : 'bg-white border-wood/40 text-inkLight')}">
-                                ${state.floorSlots.top ? labelsMap[state.floorSlots.top] + ' ✕' : '點此放入「頂樓」'}
-                            </button>
-                        </div>
-                        <!-- 中層：紅磚陽台與整齊長廊 -->
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-20 shrink-0 text-center text-xs font-bold text-wood bg-paper p-2 rounded-lg border border-wood/20">
-                                <div class="text-lg">🧱🪟</div>中層陽台
-                            </div>
-                            <button onclick="clickFloorSlot('middle')" class="flex-1 py-3.5 px-3 rounded-xl border-2 border-dashed font-bold text-base transition-all ${state.floorSlots.middle ? 'bg-forest text-paper border-forest' : (state.selectedCard ? 'bg-crimson/10 border-crimson text-crimson animate-pulse' : 'bg-white border-wood/40 text-inkLight')}">
-                                ${state.floorSlots.middle ? labelsMap[state.floorSlots.middle] + ' ✕' : '點此放入「中層」'}
-                            </button>
-                        </div>
-                        <!-- 底層：挑高大門與實習空間 -->
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-20 shrink-0 text-center text-xs font-bold text-wood bg-paper p-2 rounded-lg border border-wood/20">
-                                <div class="text-lg">🚪⚙️</div>一樓大門
-                            </div>
-                            <button onclick="clickFloorSlot('bottom')" class="flex-1 py-3.5 px-3 rounded-xl border-2 border-dashed font-bold text-base transition-all ${state.floorSlots.bottom ? 'bg-forest text-paper border-forest' : (state.selectedCard ? 'bg-crimson/10 border-crimson text-crimson animate-pulse' : 'bg-white border-wood/40 text-inkLight')}">
-                                ${state.floorSlots.bottom ? labelsMap[state.floorSlots.bottom] + ' ✕' : '點此放入「一樓」'}
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 待選空間卡片 -->
-                    <div class="grid grid-cols-3 gap-2">
-                        ${['factory', 'chapel', 'dorm'].map(key => {
-                            const isUsed = usedCards.includes(key);
-                            const isSel = state.selectedCard === key;
-                            return `
-                                <button onclick="selectFloorCard('${key}')" ${isUsed ? 'disabled' : ''}
-                                    class="py-3 px-1.5 rounded-xl font-bold text-sm sm:text-base border-2 transition-all ${
-                                        isUsed ? 'bg-paperDark text-inkLight/40 border-transparent cursor-not-allowed' :
-                                        isSel ? 'bg-crimson text-paper border-crimson scale-105 shadow-md' :
-                                        'bg-white text-ink border-wood/40 hover:bg-paperDark'
-                                    }">
-                                    ${labelsMap[key]}
+                    <div class="bg-paperDark/70 p-3 rounded-xl border border-tealInk/30 space-y-2">
+                        ${[
+                            { id: 'top', icon: '✝️🌈', name: '頂樓' },
+                            { id: 'middle', icon: '🧱🪟', name: '二三樓' },
+                            { id: 'bottom', icon: '🚪⚙️', name: '一樓' }
+                        ].map(f => `
+                            <div class="flex items-center gap-2">
+                                <div class="w-16 text-center text-xs font-bold bg-paper p-1.5 rounded-lg border border-tealInk/20">${f.icon}<br>${f.name}</div>
+                                <button onclick="clickFloorSlot('${f.id}')" class="flex-1 py-3 px-2 rounded-xl border-2 border-dashed font-bold text-base ${state.floorSlots[f.id] ? 'bg-tealInk text-paper border-tealInk' : (state.selectedCard ? 'bg-brick/10 border-brick text-brick' : 'bg-white border-tealInk/30 text-inkLight')}">
+                                    ${state.floorSlots[f.id] ? map[state.floorSlots[f.id]] + ' ✕' : `點此放入「${f.name}」`}
                                 </button>
-                            `;
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        ${['factory', 'chapel', 'dorm'].map(k => {
+                            const isUsed = used.includes(k), isSel = state.selectedCard === k;
+                            return `<button onclick="selectFloorCard('${k}')" ${isUsed ? 'disabled' : ''} class="py-2.5 rounded-xl font-bold text-sm border-2 ${isUsed ? 'bg-paperDark text-inkLight/40 border-transparent' : isSel ? 'bg-brick text-paper border-brick' : 'bg-white text-ink border-tealInk/30'}">${map[k]}</button>`;
                         }).join('')}
                     </div>
-
-                    <div id="game3-feedback" class="hidden p-2.5 rounded-xl font-bold text-sm text-center bg-crimson/10 text-crimson"></div>
-
-                    <button onclick="checkGame3()" class="w-full py-3.5 bg-forest hover:bg-forestLight text-paper font-bold text-xl rounded-2xl shadow-md">
-                        確認排列
-                    </button>
+                    <div id="game3-fb" class="hidden p-2 rounded-xl font-bold text-sm text-center bg-brick/10 text-brick"></div>
+                    <button onclick="checkMiniGame3()" class="w-full py-3 bg-tealInk text-paper font-bold text-lg rounded-xl">確認排列</button>
                 </div>
             `);
         }
-
-        function selectFloorCard(key) {
-            state.selectedCard = (state.selectedCard === key) ? null : key;
-            showMiniGame3Modal();
-        }
-
+        function selectFloorCard(k) { state.selectedCard = state.selectedCard === k ? null : k; showMiniGame3(); }
         function clickFloorSlot(slot) {
-            if (state.floorSlots[slot]) {
-                state.floorSlots[slot] = null;
-                showMiniGame3Modal();
-                return;
-            }
-            if (state.selectedCard) {
-                state.floorSlots[slot] = state.selectedCard;
-                state.selectedCard = null;
-                showMiniGame3Modal();
-            } else {
-                showToast('請先點選下方的一張空間卡片喔！');
-            }
+            if (state.floorSlots[slot]) { state.floorSlots[slot] = null; showMiniGame3(); return; }
+            if (state.selectedCard) { state.floorSlots[slot] = state.selectedCard; state.selectedCard = null; showMiniGame3(); }
+            else showToast('請先點選下方的空間卡片！');
         }
-
-        function checkGame3() {
+        function checkMiniGame3() {
             const { top, middle, bottom } = state.floorSlots;
-            const fb = document.getElementById('game3-feedback');
-            if (!top || !middle || !bottom) {
-                fb.classList.remove('hidden');
-                fb.textContent = '請先把三個樓層都放上空間卡片再確認喔！';
-                return;
-            }
+            const fb = document.getElementById('game3-fb');
             if (top === 'chapel' && middle === 'dorm' && bottom === 'factory') {
                 closeVnModal();
-                unlockNote('chapel');
                 playDialogueQueue([
-                    { speaker: '錫質平神父', text: '「答對了！一樓是實習工廠、中層是學生宿舍、頂樓則是聖堂，讓孩子們能安心學藝並親近陽光。」' },
-                    { speaker: '錫質平神父', text: '「對了，你是在找人留下的紙條吧？昨天確實有位神色匆忙的旅人，坐在<strong>『牆壁邊』</strong>的那張長椅上待了很久。」' }
-                ], () => showMiniGame4Modal());
+                    { speaker: '錫質平神父', text: '「答對了！一樓實習工廠、二三樓學生宿舍、頂樓則是聖堂。對了，昨天確實有位神色匆忙的旅人，坐在<strong>『彩色玻璃牆壁邊』</strong>的長椅上待了很久。」' }
+                ], () => showMiniGame4());
             } else {
                 fb.classList.remove('hidden');
-                fb.textContent = '差一點點！小提示：教堂最靠近十字架與天空，工廠的機器最重應該放一樓喔！';
+                fb.textContent = '差一點點！提示：教堂最靠近十字架與天空，機器最重的工廠在一樓喔！';
             }
         }
 
-        // 小遊戲 4：長椅尋寶 (中央彈窗)
-        function showMiniGame4Modal() {
+        function showMiniGame4() {
             openVnModal(`
-                <div class="space-y-3.5 text-center">
-                    <span class="inline-block bg-wood text-paper text-sm font-bold px-3 py-1 rounded-full">小遊戲 4：長椅尋寶</span>
-                    <h3 class="font-serif-title text-xl font-bold text-forest">尋找旅人留下的神秘紙條</h3>
-                    <p class="text-sm text-inkLight">神父提示：「他坐在<strong class="text-crimson">牆壁邊</strong>的那張長椅上待了很久。」</p>
-
-                    <div class="grid grid-cols-2 gap-3 bg-[#EFE8DA] p-3.5 rounded-2xl border-2 border-wood/30">
-                        <button onclick="clickBench('flower')" class="p-3.5 rounded-xl bg-white border-2 border-wood/30 hover:border-forest space-y-1.5 active:scale-95 transition-transform shadow-sm">
-                            <div class="text-3xl">🌺🪑</div>
-                            <div class="font-bold text-ink text-base">花叢中長椅</div>
-                        </button>
-                        <button onclick="clickBench('wall')" class="p-3.5 rounded-xl bg-white border-2 border-wood/30 hover:border-forest space-y-1.5 active:scale-95 transition-transform shadow-sm">
-                            <div class="text-3xl">🧱🪑</div>
-                            <div class="font-bold text-ink text-base">牆壁邊長椅</div>
-                        </button>
-                        <button onclick="clickBench('gate')" class="p-3.5 rounded-xl bg-white border-2 border-wood/30 hover:border-forest space-y-1.5 active:scale-95 transition-transform shadow-sm">
-                            <div class="text-3xl">🚪🪑</div>
-                            <div class="font-bold text-ink text-base">門口旁長椅</div>
-                        </button>
-                        <button onclick="clickBench('tree')" class="p-3.5 rounded-xl bg-white border-2 border-wood/30 hover:border-forest space-y-1.5 active:scale-95 transition-transform shadow-sm">
-                            <div class="text-3xl">🌳🪑</div>
-                            <div class="font-bold text-ink text-base">樹蔭下長椅</div>
-                        </button>
+                <div class="space-y-3 text-center">
+                    <span class="inline-block bg-tealInk text-paper text-xs font-bold px-3 py-1 rounded-full">小遊戲 4：聖堂長椅尋寶</span>
+                    <h3 class="font-serif-title text-xl font-bold text-tealInk">點擊正確的長椅尋找紙條</h3>
+                    <p class="text-sm text-inkLight">神父提示：他坐在<strong class="text-brick">彩色玻璃牆壁邊</strong>的長椅</p>
+                    <div class="grid grid-cols-2 gap-3 bg-paperDark/70 p-3 rounded-xl border border-tealInk/25">
+                        <button onclick="clickBench('gate')" class="p-3 bg-white rounded-xl border-2 border-tealInk/25 font-bold"><div class="text-3xl">🚪🪑</div>門口旁長椅</button>
+                        <button onclick="clickBench('flower')" class="p-3 bg-white rounded-xl border-2 border-tealInk/25 font-bold"><div class="text-3xl">🌺🪑</div>花叢邊長椅</button>
+                        <button onclick="clickBench('pulpit')" class="p-3 bg-white rounded-xl border-2 border-tealInk/25 font-bold"><div class="text-3xl">🎙️🪑</div>講台旁長椅</button>
+                        <button onclick="clickBench('wall')" class="p-3 bg-white rounded-xl border-2 border-tealInk/25 font-bold"><div class="text-3xl">🌈🪑</div>彩色玻璃牆壁邊</button>
                     </div>
-
-                    <div id="game4-feedback" class="hidden p-2.5 rounded-xl font-bold text-sm bg-crimson/10 text-crimson"></div>
+                    <div id="game4-fb" class="hidden p-2 rounded-xl font-bold text-sm bg-brick/10 text-brick"></div>
                 </div>
             `);
         }
-
-        function clickBench(benchId) {
-            if (benchId === 'wall') {
+        function clickBench(id) {
+            if (id === 'wall') {
                 openVnModal(`
-                    <div class="space-y-4">
-                        <div class="text-center">
-                            <span class="postmark text-sm mb-1.5">尋寶成功！</span>
-                            <h3 class="font-serif-title text-2xl font-bold text-crimson">📜 在牆壁邊長椅找到紙條</h3>
-                        </div>
-                        <div class="bg-[#F9F3E3] p-4 rounded-xl border border-wood/30 font-serif-title text-[18px] leading-relaxed text-ink">
+                    <div class="space-y-4 animate-paper-in">
+                        <div class="text-center font-serif-title text-xl font-bold text-brick">📜 找到飄落的神秘紙條！</div>
+                        <div class="bg-paper p-4 rounded-xl border border-tealInk/30 font-serif-title text-lg text-ink">
                             「離開市區，沿著太平洋往北走。明天第一站：<strong>都蘭（新東糖廠）</strong>。聽聽當地人的聲音，你就會明白山裡究竟發生了什麼事。」
                         </div>
-                        <button onclick="showDay1CompleteModal()" class="w-full py-3.5 bg-forest hover:bg-forestLight text-paper font-bold text-xl rounded-2xl shadow-md">
-                            🎉 收下線索，完成 Day 1
-                        </button>
+                        <button onclick="showArchiveRecovery(2)" class="w-full py-3.5 bg-tealInk text-paper font-bold text-lg rounded-xl">收下字條，完成 Day 1</button>
                     </div>
                 `);
             } else {
-                const fb = document.getElementById('game4-feedback');
+                const fb = document.getElementById('game4-fb');
                 fb.classList.remove('hidden');
-                fb.textContent = '椅子底下空空的，什麼都沒找到……再聽聽神父的提示吧！';
-                showToast('椅子底下空空的，什麼都沒找到');
+                fb.textContent = '椅子底下空空的，什麼都沒找到……';
             }
         }
 
-        // Day 1 結算與 Day 2 預告
-        function showDay1CompleteModal() {
-            state.currentAct = 'done';
-            const unlockedCount = Object.values(state.unlockedNotes).filter(Boolean).length;
+        /* =========================================================
+           6. Day 2 (第 3~6 幕：1970/2/15 泰源事件冒險) 完整劇情與小遊戲
+        ========================================================= */
+        /* -------------------- 第三幕：都蘭・新東糖廠 -------------------- */
+        function runAct3() {
+            document.getElementById('vn-location-badge').textContent = 'Day 2｜都蘭新東糖廠';
+            setStageBackground('dulan', null);
+            setCharacterSprite('amis');
+            showCarPreview(3, () => {
+                playDialogueQueue([
+                    { speaker: '阿美族青年', char: 'amis', text: '「你就是從市區來的偵探？昨天我在公東教堂留完字條，就發現有人在跟蹤我……總算把你等來了！」' }
+                ], () => {
+                    openVnModal(`
+                        <div class="space-y-3">
+                            <div class="text-center font-serif-title text-xl font-bold text-tealInk">💬 向阿美族青年打聽真相</div>
+                            <button onclick="act3AfterChoice('who')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">「寄信求助的人到底是誰？」</button>
+                            <button onclick="act3AfterChoice('poster')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">「牆上怎麼貼滿軍警通告？」</button>
+                        </div>
+                    `);
+                });
+            });
+        }
+        function act3AfterChoice(type) {
+            closeVnModal();
+            state.unlockedChars.amis = true;
+            const reply = type === 'who'
+                ? '「是關在泰源監獄裡、寫過英文文法書的柯旗化老師！大年初三監獄出事後，他怕真相被埋沒，託我冒險把信送去市區。」'
+                : '「大年初三山裡監獄爆發大事了！寄信的柯旗化老師怕真相被抹滅，託我把這兩份文件交給你比對。」';
+            playDialogueQueue([
+                { speaker: '阿美族青年', text: reply },
+                { speaker: '阿美族青年', text: '「你看，官方報紙跟他們藏起來的《臺灣獨立宣言書》殘頁說的完全不一樣！你快幫我找出裡頭隱藏的 3 個關鍵真相。」' }
+            ], () => showMiniGame5());
+        }
+
+        function showMiniGame5() {
+            const c = state.newsCluesFound;
+            const foundCount = Object.values(c).filter(Boolean).length;
+            openVnModal(`
+                <div class="space-y-3">
+                    <div class="text-center">
+                        <span class="inline-block bg-tealInk text-paper text-xs font-bold px-3 py-1 rounded-full">小遊戲 5：報紙與宣言殘頁找線索 (${foundCount}/3)</span>
+                        <p class="text-sm text-inkLight mt-1">點擊兩份文件中<strong class="text-brick">有底線的關鍵句</strong>，破譯當局掩蓋的真相！</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5 text-sm sm:text-base">
+                        <!-- 左/上：官方戒嚴通告 -->
+                        <div class="bg-paperDark/80 p-3 rounded-xl border border-ink/30 space-y-1.5">
+                            <div class="font-serif-title font-bold text-ink border-b border-ink/20 pb-1">📰 1970 官方戒嚴通告剪報</div>
+                            <p>臺東山區發生暴徒越獄，軍方已展開「泰源演習」，
+                                <button onclick="findNewsClue('troops')" class="underline font-bold px-1 rounded ${c.troops ? 'bg-tealInk text-paper' : 'bg-mustard/50 text-brick'}">動員逾 6 萬人圍捕 6 人，懸賞通報 2 萬、緝獲 4 萬</button>，
+                                民眾切勿輕信謠言。
+                            </p>
+                        </div>
+                        <!-- 右/下：宣言殘頁 -->
+                        <div class="bg-[#FAF3E0] p-3 rounded-xl border-2 border-dashed border-brick/50 space-y-1.5">
+                            <div class="font-serif-title font-bold text-brick border-b border-brick/20 pb-1">📜 《臺灣獨立宣言書》殘頁</div>
+                            <p>吾等外役政治犯於
+                                <button onclick="findNewsClue('date')" class="underline font-bold px-1 rounded ${c.date ? 'bg-tealInk text-paper' : 'bg-mustard/50 text-brick'}">1970 年 2 月 8 日（大年初三）</button>
+                                舉事，並非單純逃獄，而是計畫
+                                <button onclick="findNewsClue('radio')" class="underline font-bold px-1 rounded ${c.radio ? 'bg-tealInk text-paper' : 'bg-mustard/50 text-brick'}">佔領廣播電台向國際發聲</button>，
+                                打破「臺灣沒有政治犯」之宣傳！
+                            </p>
+                        </div>
+                    </div>
+                    ${foundCount === 3
+                        ? `<button onclick="finishMiniGame5()" class="w-full py-3 bg-brick text-paper font-bold text-lg rounded-xl shadow">✅ 已破譯全部 3 項真相，繼續</button>`
+                        : `<div class="text-center text-xs font-bold text-tealInk">請點擊上方 3 個標示線索（還差 ${3 - foundCount} 個）</div>`}
+                </div>
+            `);
+        }
+        function findNewsClue(key) {
+            state.newsCluesFound[key] = true;
+            showMiniGame5();
+        }
+        function finishMiniGame5() {
+            closeVnModal();
+            addInventoryItem({ id: 'food', name: '乾糧與藥品', icon: '🍙', desc: '阿美族青年準備的補給，要送給山裡挨餓的人。' });
+            addInventoryItem({ id: 'token', name: '部落信物（木刻暗記）', icon: '🪵', desc: '東海岸部落與政治犯彼此信任的暗記。' });
             openVnModal(`
                 <div class="space-y-4 text-center">
-                    <div class="text-4xl">🎖️</div>
-                    <span class="postmark text-base">Day 1 調查完成</span>
-                    <h3 class="font-serif-title text-2xl font-bold text-forest">太棒了，${state.playerName}！</h3>
-                    <p class="text-base text-ink">您已完成臺東舊站與公東教堂的探索，共解鎖 <strong>${unlockedCount} / 4</strong> 則 Day 1 時代筆記！</p>
-
-                    <div class="bg-paperDark/70 p-4 rounded-xl border border-wood/30 text-left space-y-1.5">
-                        <div class="font-serif-title font-bold text-crimson text-lg">🔜 Day 2 預告：東海岸與泰源</div>
-                        <p class="text-sm sm:text-base text-ink">路線：<strong>都蘭（新東糖廠）→ 東河橋 → 泰源幽谷</strong>。明天我們將深入山谷，揭開 1970 年大年初三「泰源事件」的真相！</p>
+                    <div class="text-4xl">🎒</div>
+                    <h3 class="font-serif-title text-xl font-bold text-tealInk">獲得兩樣關鍵道具！</h3>
+                    <div class="bg-paper p-3 rounded-xl border border-tealInk/25 text-left space-y-2">
+                        <div>🍙 <strong>乾糧與藥品</strong>：給還在山裡挨餓受凍的兄弟。</div>
+                        <div>🪵 <strong>部落信物（木刻暗記）</strong>：遇到自己人時出示。</div>
                     </div>
-
-                    <div class="grid grid-cols-1 gap-2.5 pt-1">
-                        <button onclick="closeVnModal(); switchTab('notes');" class="w-full py-3 bg-forest text-paper font-bold text-lg rounded-xl">
-                            📓 查看已解鎖的偵探筆記
-                        </button>
-                        <button onclick="closeVnModal(); switchTab('itinerary'); selectItineraryDay(2);" class="w-full py-3 bg-wood text-paper font-bold text-lg rounded-xl">
-                            🗓️ 預覽 Day 2 行程表
-                        </button>
-                        <button onclick="resetGame()" class="w-full py-2.5 bg-paperDark text-ink font-bold text-base rounded-xl border border-wood/30">
-                            🔄 重新體驗 Day 1
-                        </button>
-                    </div>
+                    <p class="text-sm text-inkLight">青年說自己已被盯上無法進山，拜託你往北通過「東河橋」檢查哨！</p>
+                    <button onclick="showArchiveRecovery(3)" class="w-full py-3.5 bg-tealInk text-paper font-bold text-lg rounded-xl">收進背包，完成本站</button>
                 </div>
             `);
         }
 
-        function resetGame() {
+        /* -------------------- 第四幕：東河橋與馬武窟溪 -------------------- */
+        function runAct4() {
+            document.getElementById('vn-location-badge').textContent = 'Day 2｜東河橋檢查哨';
+            setStageBackground('bridge', null);
+            setCharacterSprite('chen');
+            showCarPreview(4, () => {
+                playDialogueQueue([
+                    { speaker: '陳明闙監獄官', char: 'chen', text: '「站住！前面台 23 線正在執行『泰源演習』，閒雜人等一律不准進山！你是做什麼的？」' },
+                    { speaker: '旁白', char: 'laizai', text: '你注意到一旁站著神色極度緊張的台籍衛兵，似乎對起義知情未報……' }
+                ], () => showMiniGame6());
+            });
+        }
+
+        function showMiniGame6() {
+            openVnModal(`
+                <div class="space-y-3">
+                    <div class="text-center">
+                        <span class="inline-block bg-brick text-paper text-xs font-bold px-3 py-1 rounded-full">小遊戲 6：哨口機智對峙</span>
+                        <h3 class="font-serif-title text-xl font-bold text-tealInk mt-1">面對陳明闙的嚴厲盤查，該如何應對？</h3>
+                    </div>
+                    <button onclick="checkMiniGame6('wrong')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">
+                        「我是偵探，要進山調查大年初三監獄起義的真相！」
+                    </button>
+                    <button onclick="checkMiniGame6('right')" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">
+                        「長官別誤會，我是來買東河包子、探訪公東神父學生的！」（同時暗中向一旁的衛兵出示 🪵【部落信物】）
+                    </button>
+                    <div id="game6-fb" class="hidden p-2.5 rounded-xl font-bold text-sm bg-brick/10 text-brick"></div>
+                </div>
+            `);
+        }
+        function checkMiniGame6(ans) {
+            if (ans === 'wrong') {
+                const fb = document.getElementById('game6-fb');
+                fb.classList.remove('hidden');
+                fb.textContent = '陳明闙大怒舉槍盤問！戒嚴時期千萬別直接暴露身分，換個機智的說法再試一次！';
+            } else {
+                closeVnModal();
+                state.unlockedChars.laizai = true;
+                state.unlockedChars.zhengzc = true;
+                playDialogueQueue([
+                    { speaker: '衛兵賴在', char: 'laizai', text: '「報告長官！橋南邊樹叢好像有可疑人影，我陪您去看看！」（趁機支開陳明闙後折返）' },
+                    { speaker: '衛兵賴在', char: 'laizai', text: '「（壓低聲音）我認得那塊部落信物！2 月 8 日原本改期倉促舉事，沒想到警衛班長龍潤年遇刺大聲呼救，衛兵王義逃回連部通報，謝金聲與陳明闙才立刻帶隊包圍……」' },
+                    { speaker: '鄭正成', char: 'zhengzc', text: '「（躲在橋下溪畔發抖）別過來……是我害了大家！2 月 1 日我不敢動手，2 月 8 日我又因為害怕提前逃進山裡……江炳興、鄭金河他們一定恨死我這個叛徒了！」' }
+                ], () => {
+                    openVnModal(`
+                        <div class="space-y-3">
+                            <div class="text-center font-serif-title text-xl font-bold text-tealInk">💬 安撫自責的鄭正成</div>
+                            <button onclick="act4GiveItem()" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">「你又冷又餓，先吃點乾糧，別胡思亂想！」</button>
+                            <button onclick="act4GiveItem()" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">「他們都是講義氣的兄弟，我幫你進山傳話！」</button>
+                        </div>
+                    `);
+                });
+            }
+        }
+        function act4GiveItem() {
+            removeInventoryItem('food');
+            addInventoryItem({ id: 'map', name: '江炳興手繪山谷路線圖', icon: '🗺️', desc: '賴在交給你的秘密地圖，標記了鄭金河藏身處。' });
+            openVnModal(`
+                <div class="space-y-4 text-center">
+                    <div class="text-4xl">🍙 ⇄ 🗺️</div>
+                    <h3 class="font-serif-title text-xl font-bold text-tealInk">道具交付與取得</h3>
+                    <div class="bg-paper p-3.5 rounded-xl border border-tealInk/25 text-left space-y-2 text-base">
+                        <div>📤 已將 <strong>【乾糧與藥品】</strong> 交給飢寒交迫的鄭正成。</div>
+                        <div>📥 賴在交給你 <strong>【江炳興手繪山谷路線圖】</strong>：「江炳興前天（2/13）被捕了，但鄭金河等人還藏在泰源幽谷，快去幫鄭正成傳話！」</div>
+                    </div>
+                    <button onclick="showArchiveRecovery(4)" class="w-full py-3.5 bg-tealInk text-paper font-bold text-lg rounded-xl">收下地圖，完成本站</button>
+                </div>
+            `);
+        }
+
+        /* -------------------- 第五幕：泰源幽谷 -------------------- */
+        function runAct5() {
+            document.getElementById('vn-location-badge').textContent = 'Day 2｜泰源幽谷';
+            setStageBackground('valley', null);
+            setCharacterSprite('zhengjh');
+            showCarPreview(5, () => {
+                playDialogueQueue([
+                    { speaker: '旁白', char: 'zhengjh', text: '遠方傳來搜山部隊的哨音。你循著路線圖來到溪谷深處，樹叢後閃出鄭金河的身影，身旁隱約可見陳良、詹天增與謝東榮正在戒備。' },
+                    { speaker: '鄭金河', char: 'zhengjh', text: '「誰？別動！你是怎麼找到這裡的？」' }
+                ], () => {
+                    openVnModal(`
+                        <div class="space-y-4 text-center">
+                            <div class="text-4xl">🪵</div>
+                            <h3 class="font-serif-title text-xl font-bold text-tealInk">出示信物建立信任</h3>
+                            <p class="text-base text-inkLight">將背包裡的【部落信物（木刻暗記）】交給鄭金河，證明自己是受託而來。</p>
+                            <button onclick="act5Trust()" class="w-full py-3.5 bg-brick text-paper font-bold text-lg rounded-xl shadow">📤 交出【部落信物】</button>
+                        </div>
+                    `);
+                });
+            });
+        }
+        function act5Trust() {
             closeVnModal();
-            state.currentAct = 'prologue';
-            state.noodlePrice = 25;
-            state.selectedCard = null;
-            state.floorSlots = { top: null, middle: null, bottom: null };
-            document.getElementById('vn-prologue-layer').classList.remove('hidden');
-            document.getElementById('vn-top-hud').classList.add('hidden');
-            document.getElementById('vn-sprite-layer').classList.add('hidden');
-            document.getElementById('vn-dialogue-layer').classList.add('hidden');
-            document.getElementById('vn-bg-img').src = ASSETS.bgStation;
+            removeInventoryItem('token');
+            state.unlockedChars.zhengjh = true;
+            playDialogueQueue([
+                { speaker: '鄭金河', text: '「原來是自己人！前陣子彭明敏教授逃亡海外鼓舞了大家，江炳興擬好計畫，我們只是想讓世界知道臺灣人的骨氣。」' }
+            ], () => {
+                openVnModal(`
+                    <div class="space-y-3">
+                        <div class="text-center font-serif-title text-xl font-bold text-tealInk">💬 向鄭金河轉達消息</div>
+                        <button onclick="act5Climax()" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white font-bold text-base">「我在東河橋遇到鄭正成，他非常自責覺得背叛了你們……」</button>
+                    </div>
+                `);
+            });
+        }
+        function act5Climax() {
+            closeVnModal();
+            playDialogueQueue([
+                { speaker: '鄭金河', text: '「（沉默幾秒，露出堅定又溫柔的笑容）回去告訴他，我們從沒怪過他。搜山網越縮越緊，我們五個大概也逃不掉了。」' },
+                { speaker: '鄭金河', text: '「但我們五人已經約定好了——一旦落網，<strong>所有的罪我們五人一肩扛下</strong>，絕不牽連部落與衛兵，而且會統一口徑說<strong>『鄭正成是被我們綁架的』</strong>，至少救他一條命！」' },
+                { speaker: '鄭金河', text: '「腳步聲近了！快把這只檔案袋帶去監獄外圍，交給託人寫信的柯老師！」' }
+            ], () => {
+                addInventoryItem({ id: 'dossier', name: '泰源事件真相檔案袋', icon: '📁', desc: '內含江炳興遺書草稿與行動紀錄。' });
+                openVnModal(`
+                    <div class="space-y-4 text-center">
+                        <div class="text-4xl">📁</div>
+                        <h3 class="font-serif-title text-xl font-bold text-tealInk">接下最後的託付</h3>
+                        <p class="text-base bg-paper p-3 rounded-xl border border-tealInk/25">獲得 <strong>【泰源事件真相檔案袋】</strong>！趕緊下山前往原泰源監獄外圍與寄信人會合。</p>
+                        <button onclick="showArchiveRecovery(5)" class="w-full py-3.5 bg-tealInk text-paper font-bold text-lg rounded-xl">收進背包，完成本站</button>
+                    </div>
+                `);
+            });
+        }
+
+        /* -------------------- 第六幕：原泰源感訓監獄外圍 -------------------- */
+        function runAct6() {
+            document.getElementById('vn-location-badge').textContent = 'Day 2｜原泰源監獄外圍';
+            setStageBackground('prison', null);
+            setCharacterSprite('keqh');
+            showCarPreview(6, () => {
+                playDialogueQueue([
+                    { speaker: '柯旗化老師', char: 'keqh', text: '「謝謝你，{PLAYER}。匿名信確實是我託阿美族青年送出去的。快把檔案袋給我吧。」' }
+                ], () => {
+                    openVnModal(`
+                        <div class="space-y-4 text-center">
+                            <div class="text-4xl">📁</div>
+                            <h3 class="font-serif-title text-xl font-bold text-tealInk">交付真相檔案袋</h3>
+                            <p class="text-base text-inkLight">將鄭金河託付的【泰源事件真相檔案袋】交給柯旗化老師。</p>
+                            <button onclick="act6StartTimeline()" class="w-full py-3.5 bg-brick text-paper font-bold text-lg rounded-xl shadow">📤 交付【真相檔案袋】</button>
+                        </div>
+                    `);
+                });
+            });
+        }
+        function act6StartTimeline() {
+            closeVnModal();
+            removeInventoryItem('dossier');
+            state.unlockedChars.keqh = true;
+            state.timelineStep = 0;
+            playDialogueQueue([
+                { speaker: '柯旗化老師', text: '「監獄隨時會突襲搜查，紙本資料可能被銷毀……在離開前，請你務必把這件事的來龍去脈，清清楚楚地還原並刻在腦海裡！」' }
+            ], () => showMiniGame7());
+        }
+
+        const TIMELINE_QS = [
+            { q: 'Q1【時與地】這場監獄起義爆發於何時何地？', opts: ['1970 年 2 月 8 日大年初三／臺東泰源感訓監獄', '1951 年中秋節／綠島新生訓導處'], ans: 0 },
+            { q: 'Q2【核心人物】發起與執行的外役政治犯共有幾人？主謀是誰？', opts: ['20 人／柯旗化與陳孟和', '6 人／江炳興、鄭金河等人'], ans: 1 },
+            { q: 'Q3【敗露轉折】行動為何在現場提早敗露？', opts: ['刺傷警衛班長龍潤年呼救，衛兵王義逃回連部通報', '當天突然下起大豪雨導致撤退'], ans: 0 },
+            { q: 'Q4【搜捕規模】軍方發動什麼行動？動員規模有多懸殊？', opts: ['泰源演習／動員逾 6 萬人圍捕 6 人', '海防演習／出動 200 名警察'], ans: 0 },
+            { q: 'Q5【結局與情義】五人落網後如何保護同伴與地方部落？', opts: ['供出所有協助者以換取減刑', '五人一肩扛責稱單獨策劃，並稱鄭正成是遭綁架'], ans: 1 }
+        ];
+
+        function showMiniGame7() {
+            const step = state.timelineStep;
+            const item = TIMELINE_QS[step];
+            openVnModal(`
+                <div class="space-y-3.5">
+                    <div class="text-center">
+                        <span class="inline-block bg-tealInk text-paper text-xs font-bold px-3 py-1 rounded-full">小遊戲 7：線性還原泰源事件全貌 (${step + 1}/5)</span>
+                        <!-- 時間軸進度點 -->
+                        <div class="flex justify-center gap-2 mt-2">
+                            ${[0,1,2,3,4].map(i => `<span class="w-7 h-2.5 rounded-full ${i <= step ? 'bg-brick' : 'bg-paperDark'}"></span>`).join('')}
+                        </div>
+                    </div>
+                    <h3 class="font-serif-title text-lg sm:text-xl font-bold text-ink">${item.q}</h3>
+                    <div class="space-y-2.5">
+                        ${item.opts.map((opt, idx) => `
+                            <button onclick="answerTimeline(${idx})" class="w-full py-3.5 px-4 text-left rounded-xl border-2 border-tealInk/30 bg-white hover:bg-paperDark font-bold text-base text-ink">${opt}</button>
+                        `).join('')}
+                    </div>
+                    <div id="game7-fb" class="hidden p-2 rounded-xl font-bold text-sm bg-brick/10 text-brick text-center"></div>
+                </div>
+            `);
+        }
+        function answerTimeline(idx) {
+            if (idx === TIMELINE_QS[state.timelineStep].ans) {
+                state.timelineStep++;
+                if (state.timelineStep < TIMELINE_QS.length) {
+                    showToast('✅ 正確！點亮下一格時間軸');
+                    showMiniGame7();
+                } else {
+                    showAct6Epilogue();
+                }
+            } else {
+                const fb = document.getElementById('game7-fb');
+                fb.classList.remove('hidden');
+                fb.textContent = '不太對喔，回想一下今天在山谷聽見的故事再選一次！';
+            }
+        }
+        function showAct6Epilogue() {
+            openVnModal(`
+                <div class="space-y-3.5">
+                    <div class="newspaper-rule py-1.5 text-center">
+                        <div class="font-serif-title text-xl font-black text-brick">📰 歷史結語：1970 年 5 月 30 日</div>
+                    </div>
+                    <div class="bg-paper p-3.5 rounded-xl border border-tealInk/25 text-base space-y-2 leading-relaxed">
+                        <p>江炳興、鄭金河、陳良、詹天增、謝東榮五人於 <strong>1970 年 5 月 30 日</strong>壯烈就義（後稱「泰源五烈士」）。</p>
+                        <p>因五人緊守口風保護，<strong>鄭正成</strong>免於死刑改判 15 年 6 個月；台籍衛兵<strong>賴在</strong>則因知情未報遭判無期徒刑。</p>
+                    </div>
+                    <div class="bg-tealInk/10 p-3.5 rounded-xl border-l-4 border-tealInk text-base">
+                        <strong>🔜 Day 3 綠島移監伏筆：</strong><br>
+                        柯旗化老師低聲提醒：「高層震怒批示，已決定停止擴建泰源，將於 <strong>1972 年</strong>把我們全部從<strong>富岡漁港</strong>押船移監至綠島新建的高牆監獄<strong>『綠洲山莊』</strong>……」
+                    </div>
+                    <button onclick="showArchiveRecovery(6)" class="w-full py-3.5 bg-brick text-paper font-bold text-xl rounded-2xl shadow">💮 蓋下最終郵戳，完成 Day 2！</button>
+                </div>
+            `);
         }
 
         /* =========================================================
-           5. 頁籤切換與資料渲染 (4 天行程表 & 偵探筆記)
+           7. 分頁切換、案情板 (紅線 SVG)、4天行程表、偵探筆記渲染
         ========================================================= */
         function switchTab(tabName) {
-            ['game', 'itinerary', 'notes'].forEach(t => {
+            stopSpeaking();
+            ['game', 'board', 'itinerary', 'notes'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`tab-btn-${t}`);
-                btn.className = 'relative flex items-center justify-center gap-1 py-2 px-2 rounded-xl font-bold text-sm sm:text-base transition-all bg-forestLight/80 text-paper hover:bg-forestLight';
+                document.getElementById(`tab-btn-${t}`).className = 'relative flex items-center justify-center gap-1 py-2 px-1 rounded-xl font-bold text-xs sm:text-base transition-all bg-tealLight/70 text-paper hover:bg-tealLight';
             });
             document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-            activeBtn.className = 'relative flex items-center justify-center gap-1 py-2 px-2 rounded-xl font-bold text-sm sm:text-base transition-all bg-paper text-forest shadow-inner';
+            document.getElementById(`tab-btn-${tabName}`).className = 'relative flex items-center justify-center gap-1 py-2 px-1 rounded-xl font-bold text-xs sm:text-base transition-all bg-paper text-tealInk shadow-inner';
 
-            if (tabName === 'notes') {
+            if (tabName === 'board') {
+                document.getElementById('board-badge').classList.add('hidden');
+                renderCaseBoard();
+            } else if (tabName === 'notes') {
                 document.getElementById('notes-badge').classList.add('hidden');
                 renderNotesTab();
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        const NOTES_DATA = [
-            { id: 'noodle', title: '1970 年代物價與陽春麵', tag: '社會生活', content: '1972 年前後，臺灣正值「家庭即工廠」出口擴張期，一碗陽春麵約新臺幣 3 至 5 元，是庶民最親切的日常滋味。' },
-            { id: 'song', title: '禁歌〈今天不回家〉與《群星會》', tag: '流行文化', content: '1969 年發行、1970 年代初紅遍全臺的〈今天不回家〉曾遭新聞局列為禁歌；電視節目《群星會》與《晶晶》是當時民眾重要的精神寄託。' },
-            { id: 'station', title: '762mm 窄軌與臺東舊站', tag: '交通孤島', content: '在沒有南迴鐵路的 1970 年代，花東線 762 公釐窄軌小火車是臺東唯一陸路門戶，無數政治犯與探監家屬都曾顛簸抵達此站。' },
-            { id: 'chapel', title: '錫質平神父與公東教堂', tag: '人性微光', content: '1960 年完工的公東高工聖堂大樓，由瑞士白冷會錫質平神父籌建，將實習工廠、學生宿舍與頂樓教堂合而為一，用教育守護偏鄉青年尊嚴。' }
+        // 案情板節點座標與紅線串聯
+        const BOARD_NODES = [
+            { id: 1, x: 115, y: 105, title: '臺東舊站', sub: '阿霞姐與暗號', detail: '1970 年代 762mm 窄軌終點，阿霞姐以〈今天不回家〉暗號指引你前往公東教堂。' },
+            { id: 2, x: 355, y: 95, title: '公東教堂', sub: '錫質平神父', detail: '清水模建築結合工廠、宿舍與頂樓教堂；於彩色玻璃牆邊長椅找到指向都蘭的字條。' },
+            { id: 3, x: 595, y: 115, title: '都蘭糖廠', sub: '阿美族青年', detail: '揭露寄信人為柯旗化老師，比對報紙與宣言殘頁，發現 2/8 起義與 6 萬人圍捕真相。' },
+            { id: 4, x: 580, y: 315, title: '東河橋', sub: '賴在與鄭正成', detail: '以部落信物促成台籍衛兵賴在協助，安撫自責的鄭正成並獲得江炳興山谷路線圖。' },
+            { id: 5, x: 355, y: 335, title: '泰源幽谷', sub: '鄭金河的託付', detail: '五人約定落網後一肩扛責、統一口徑稱鄭正成遭綁架以救他一命，並託付真相檔案袋。' },
+            { id: 6, x: 125, y: 315, title: '原泰源監獄', sub: '柯旗化與綠島伏筆', detail: '線性還原泰源事件全貌，並得知 1972 年政治犯將從富岡漁港全面移監綠島「綠洲山莊」。' }
         ];
 
-        const CHARS_DATA = [
-            { id: 'axia', name: '阿霞姐', role: '臺東舊站旁麵攤老闆娘（在地引路人）', desc: '消息靈通、熱心爽朗的在地人，見證了 1970 年代窄軌小火車的繁華與探監家屬的背影。', day: 'Day 1', unlockedBy: 'axia' },
-            { id: 'father', name: '錫質平神父', role: '瑞士白冷會神父（真實歷史人物）', desc: '在物資匱乏的戒嚴年代深入臺東偏鄉創辦公東高工，教導原住民與弱勢青年木工等一技之長。', day: 'Day 1', unlockedBy: 'father' },
-            { id: 'jiang', name: '江炳興', role: '泰源事件核心人物（真實歷史人物）', desc: '陸軍官校肄業，1970 年 2 月 8 日泰源事件主要領導者之一。敬請期待 Day 2 解鎖！', day: 'Day 2 解鎖', unlockedBy: null },
-            { id: 'chen', name: '陳孟和前輩', role: '綠島新生訓導處受難者（真實歷史人物）', desc: '在獄中主持照相部，並用漂流木與收音機線圈克難自製小提琴寄給外甥女。敬請期待 Day 3 解鎖！', day: 'Day 3 解鎖', unlockedBy: null }
-        ];
+        function renderCaseBoard() {
+            const doneCount = Object.values(state.completedActs).filter(Boolean).length;
+            document.getElementById('board-progress-tag').textContent = `已連結 ${doneCount} / 6 站`;
 
+            const linesG = document.getElementById('board-lines-group');
+            const nodesG = document.getElementById('board-nodes-group');
+            let linesHtml = '', nodesHtml = '';
+
+            // 繪製磚紅毛線連結 (相鄰已解鎖節點用實紅線，未解鎖用虛線)
+            for (let i = 0; i < BOARD_NODES.length - 1; i++) {
+                const a = BOARD_NODES[i], b = BOARD_NODES[i + 1];
+                const active = state.completedActs[a.id] && state.completedActs[b.id];
+                linesHtml += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${active ? '#B5493A' : '#B5A486'}" stroke-width="${active ? '4.5' : '2.5'}" stroke-dasharray="${active ? 'none' : '8 6'}" stroke-linecap="round"/>`;
+            }
+
+            // 繪製卡片節點與圖釘
+            BOARD_NODES.forEach(n => {
+                const done = state.completedActs[n.id];
+                nodesHtml += `
+                    <g onclick="showBoardDetail(${n.id})" style="cursor:pointer;">
+                        <rect x="${n.x - 86}" y="${n.y - 44}" width="172" height="88" rx="10" fill="${done ? '#FAF6EC' : '#EFE7D6'}" stroke="${done ? '#2E5B62' : '#B5A486'}" stroke-width="${done ? '3' : '2'}" stroke-dasharray="${done ? 'none' : '6 4'}"/>
+                        <circle cx="${n.x}" cy="${n.y - 36}" r="7" fill="${done ? '#B5493A' : '#999'}"/>
+                        <text x="${n.x}" y="${n.y - 4}" text-anchor="middle" fill="${done ? '#2E5B62' : '#7A7065'}" font-family="Noto Serif TC" font-weight="bold" font-size="18">${done ? '💮 ' : '🔒 '}${n.title}</text>
+                        <text x="${n.x}" y="${n.y + 24}" text-anchor="middle" fill="#594E43" font-size="14" font-weight="bold">${done ? n.sub : '尚未解鎖'}</text>
+                    </g>
+                `;
+            });
+            linesG.innerHTML = linesHtml;
+            nodesG.innerHTML = nodesHtml;
+        }
+
+        function showBoardDetail(id) {
+            const n = BOARD_NODES.find(x => x.id === id);
+            const box = document.getElementById('board-detail-box');
+            box.classList.remove('hidden');
+            if (!state.completedActs[id]) {
+                box.innerHTML = `<div class="font-bold text-inkLight">🔒 「${n.title}」尚未解鎖，請先在「偵探解謎」完成該站探索！</div>`;
+            } else {
+                box.innerHTML = `
+                    <div class="font-serif-title text-xl font-bold text-tealInk mb-1">📌 ${n.title}・${n.sub}</div>
+                    <p class="text-base text-ink">${n.detail}</p>
+                `;
+            }
+        }
+
+        // 4 天行程表 (5 號骨架 + 6 號後勤待補區)
         const ITINERARY_DATA = {
             1: {
                 title: 'Day 1｜抵達後山：1970 年代的交通孤島與人文微光',
                 area: '臺東火車站 → 臺東市區（車程均 15-20 分鐘，步調輕鬆）',
-                era: '對應歷史：1949-1970 年代戒嚴體制與偏鄉背景',
                 items: [
-                    { time: '11:30 - 12:30', stay: '60分', place: '抵達臺東火車站 & 午餐', desc: '行程起點，從現代化車站對比 1970 年代交通不便。' },
-                    { time: '13:00 - 14:20', stay: '80分', place: '臺東舊站（臺東鐵道藝術村）', desc: '1970 年代前唯一陸路門戶（762mm 窄軌）；體驗當年政治犯與探監家屬顛簸抵達的時代感。', badge: '互動解謎第 1 站' },
-                    { time: '14:40 - 16:10', stay: '90分', place: '公東教堂（公東高工聖堂）', desc: '1960 年完工清水模建築；見證白冷會神父在戒嚴與物資匱乏下培育偏鄉青年的教育平權。', badge: '互動解謎第 2 站', warn: '⚠️ 須提前向校方預約導覽；教堂無電梯需爬樓梯至頂樓，請留意長輩體力。' },
-                    { time: '16:30 - 17:30', stay: '60分', place: '飯店 Check-in & 休息', desc: '讓長輩午間休息、補充水分，不趕行程。' },
-                    { time: '18:00 - 19:30', stay: '90分', place: '晚餐 & 自由散步', desc: '體驗現代臺東夜生活（鐵花村周邊）。' }
+                    { time: '11:30 - 12:30', place: '抵達臺東火車站 & 午餐', desc: '行程起點，對比今日與 1970 年代交通不便。' },
+                    { time: '13:00 - 14:20', place: '臺東舊站（臺東鐵道藝術村）', desc: '762mm 窄軌終點，體驗當年政治犯與家屬顛簸抵達的時代感。', badge: '解謎第 1 站' },
+                    { time: '14:40 - 16:10', place: '公東教堂（公東高工聖堂）', desc: '1960 年清水模建築，認識瑞士白冷會神父的偏鄉教育平權。', badge: '解謎第 2 站', warn: '⚠️ 須提前向校方預約導覽；無電梯需爬樓梯，請留意長輩體力。' },
+                    { time: '16:30 - 19:30', place: '飯店 Check-in 休息 & 市區晚餐', desc: '讓長輩午間休息、補充水分，晚上輕鬆散步。' }
                 ],
-                logisticsHint: '待 6 號補充：去程台鐵精確班次、車站周邊長輩友善餐廳推薦、市區住宿與餐費預算。'
+                logistics: '待 6 號補充：去程台鐵精確班次、車站周邊長輩友善餐廳、市區住宿與預算。'
             },
             2: {
                 title: 'Day 2｜山海之間的隔離：追尋 1970 年泰源事件現場',
                 area: '臺東市區 → 都蘭 → 東河橋 → 泰源幽谷 → 泰源技訓所外圍 → 返回市區',
-                era: '對應歷史：1962 年泰源監獄啟用 → 1970 年 2 月 8 日泰源事件爆發',
                 items: [
-                    { time: '08:30 - 09:00', stay: '30分', place: '飯店早餐 & 出發', desc: '沿台 11 線北上。建議採用九人座包車對長輩最友善。' },
-                    { time: '09:30 - 10:50', stay: '80分', place: '都蘭地區 / 新東糖廠文化園區', desc: '認識東海岸阿美族聚落文化與地方生活史。', badge: 'Day 2 解謎起點' },
-                    { time: '11:10 - 11:50', stay: '40分', place: '東河橋與馬武窟溪周邊', desc: '地理轉折點：從開闊海岸轉入內陸山谷，理解泰源封閉盆地。' },
-                    { time: '12:00 - 13:15', stay: '75分', place: '東河或泰源地區午餐', desc: '午間休息與用餐（建議先在東河用餐）。' },
-                    { time: '13:30 - 14:20', stay: '50分', place: '泰源幽谷（地形觀察點）', desc: '觀察馬武窟溪切穿海岸山脈的險峻地形，體會監獄隔離性。' },
-                    { time: '14:30 - 15:10', stay: '40分', place: '原泰源感訓監獄（今泰源技訓所外圍）', desc: '1970 年事件核心現場、2022 年公告不義遺址。', warn: '⚠️ 現役矯正機關不可自由入內，於外圍安全公共空間解說即可。' },
-                    { time: '15:10 - 16:10', stay: '60分', place: '返回臺東市區', desc: '下山返回市區，可視長輩體力於加路蘭短暫休息。' }
+                    { time: '09:30 - 10:50', place: '都蘭地區 / 新東糖廠文化園區', desc: '認識東海岸阿美族文化與 1970 年代地方記憶。', badge: '解謎第 3 站' },
+                    { time: '11:10 - 11:50', place: '東河橋與馬武窟溪周邊', desc: '從開闊海岸轉入內陸封閉盆地的地理轉折點。', badge: '解謎第 4 站' },
+                    { time: '12:00 - 13:15', place: '東河地區午餐', desc: '建議先在東河市區用餐，山區選擇較少。' },
+                    { time: '13:30 - 14:20', place: '泰源幽谷（地形觀察點）', desc: '觀察馬武窟溪切穿海岸山脈的險峻地形。', badge: '解謎第 5 站' },
+                    { time: '14:30 - 15:10', place: '原泰源感訓監獄（今泰源技訓所外圍）', desc: '1970 年事件核心現場、2022 公告不義遺址。', badge: '解謎第 6 站', warn: '⚠️ 現役矯正機關不可入內，於外圍安全公共空間解說。' }
                 ],
-                logisticsHint: '待 6 號補充：九人座包車報價、東河長輩友善餐廳、台 23 線合法安全停靠點、暈船藥準備提醒。'
+                logistics: '待 6 號補充：九人座包車報價、東河長輩友善餐廳、台 23 線合法安全停靠點、暈船藥提醒。'
             },
             3: {
                 title: 'Day 3｜跨越黑潮的孤島：1972 移監與綠島監禁群像',
                 area: '富岡漁港 → 綠島南寮漁港 → 綠島北岸人權文化園區',
-                era: '對應歷史：1951-1970 年新生訓導處 → 1972 年移監綠洲山莊',
                 items: [
-                    { time: '08:00 - 09:00', stay: '60分', place: '前往富岡漁港候船', desc: '1972 年政治犯押船渡海的必經渡口，對比今日高速客輪。' },
-                    { time: '09:30 - 10:30', stay: '60分', place: '航行前往綠島 & 抵達安頓', desc: '橫渡黑潮；綠島段建議包車／觀光巴士取代騎機車。' },
-                    { time: '10:40 - 11:50', stay: '70分', place: '人權紀念公園（垂淚碑）& 流麻溝', desc: '垂淚碑象徵母親眼淚；流麻溝為 1950 年代政治犯挑水處。', warn: '☀️ 戶外無遮蔭，請提醒長輩防曬與補充水分。' },
-                    { time: '12:00 - 13:30', stay: '90分', place: '綠島午餐 & 午休', desc: '避開正午烈日，讓長輩在冷氣房安心用餐休息。' },
-                    { time: '14:00 - 15:30', stay: '90分', place: '綠洲山莊（國防部綠島感訓監獄）', desc: '因 1970 泰源事件而建、1972 啟用的高牆封閉監獄；參觀八卦樓。', warn: '⚠️ 淡季（10-4月）週一休園；定時導覽 13:30 / 15:00。' },
-                    { time: '15:40 - 17:00', stay: '80分', place: '原新生訓導處（莊敬營區）', desc: '對照 1950 年代營舍，結合陳孟和前輩攝影與自製小提琴故事。' }
+                    { time: '08:00 - 10:30', place: '富岡漁港候船 & 航行前往綠島', desc: '1972 年政治犯押船渡海渡口；綠島段建議包車取代騎機車。' },
+                    { time: '10:40 - 11:50', place: '人權紀念公園（垂淚碑）& 流麻溝', desc: '垂淚碑象徵母親眼淚；流麻溝為 1950 年代政治犯挑水處。', warn: '☀️ 戶外無遮蔭，請提醒長輩防曬與補水。' },
+                    { time: '12:00 - 13:30', place: '綠島午餐 & 午休', desc: '避開正午烈日，在冷氣房安心休息。' },
+                    { time: '14:00 - 15:30', place: '綠洲山莊（國防部綠島感訓監獄）', desc: '因 1970 泰源事件而建、1972 啟用的高牆封閉監獄與八卦樓。', warn: '⚠️ 淡季（10-4月）週一休園；定時導覽 13:30 / 15:00。' },
+                    { time: '15:40 - 17:00', place: '原新生訓導處（莊敬營區）', desc: '對照 1950 年代木造營舍，認識陳孟和前輩攝影與自製小提琴故事。' }
                 ],
-                logisticsHint: '待 6 號補充：去程船班精確時刻、碼頭無障礙動線、綠島包車聯絡方式、南寮餐廳與住宿資訊。'
+                logistics: '待 6 號補充：去程船班精確時刻、碼頭無障礙動線、綠島包車聯絡方式、住宿與餐飲。'
             },
             4: {
                 title: 'Day 4｜記憶的回聲：賦歸與跨時代對話',
                 area: '綠島 → 富岡漁港 → 臺東市區 → 臺東火車站',
-                era: '對應歷史：當代轉型正義（2021 撤銷判決、2022 不義遺址公告）',
                 items: [
-                    { time: '08:30 - 10:00', stay: '90分', place: '早餐 & 綠島環島巡禮（彈性緩衝）', desc: '可視體力補完人權園區或輕鬆欣賞綠島海岸風景。' },
-                    { time: '10:30 - 11:30', stay: '60分', place: '搭船返回臺東富岡漁港', desc: '告別火燒島，重返本島。' },
-                    { time: '12:00 - 13:30', stay: '90分', place: '臺東市區午餐 & 伴手禮採買', desc: '輕鬆用餐、採買臺東特產。' },
-                    { time: '14:00 - 14:30', stay: '30分', place: '前往臺東火車站 & 賦歸', desc: '結束 4 天 3 夜歷史旅行。', warn: '⏱️ 船班至火車發車建議預留 1.5 - 2 小時緩衝。' }
+                    { time: '08:30 - 10:00', place: '早餐 & 綠島環島巡禮（彈性緩衝）', desc: '可視體力補完園區或輕鬆欣賞海岸風景。' },
+                    { time: '10:30 - 11:30', place: '搭船返回臺東富岡漁港', desc: '告別火燒島，重返本島。' },
+                    { time: '12:00 - 14:30', place: '臺東市區午餐、伴手禮 & 前往火車站賦歸', desc: '結束 4 天 3 夜歷史旅行。', warn: '⏱️ 船班至火車發車建議預留 1.5 - 2 小時緩衝。' }
                 ],
-                logisticsHint: '待 6 號補充：回程船班與台鐵班次、富岡漁港餐廳推薦、4 天總預算表。'
+                logistics: '待 6 號補充：回程船班與台鐵班次、富岡漁港餐廳推薦、4 天總預算表。'
             }
         };
 
         function selectItineraryDay(dayNum) {
             [1, 2, 3, 4].forEach(d => {
-                const btn = document.getElementById(`itin-btn-${d}`);
-                btn.className = (d === dayNum)
-                    ? 'py-2.5 rounded-xl font-bold text-base border-2 border-forest bg-forest text-paper shadow-sm'
-                    : 'py-2.5 rounded-xl font-bold text-base border-2 border-forest/30 bg-paper text-forest hover:bg-paperDark';
+                document.getElementById(`itin-btn-${d}`).className = d === dayNum
+                    ? 'py-2.5 rounded-xl font-bold text-base border-2 border-tealInk bg-tealInk text-paper shadow-sm'
+                    : 'py-2.5 rounded-xl font-bold text-base border-2 border-tealInk/30 bg-paper text-tealInk hover:bg-paperDark';
             });
-
             const data = ITINERARY_DATA[dayNum];
-            const itemsHtml = data.items.map(item => `
-                <div class="bg-white p-4 rounded-xl border border-wood/25 shadow-sm flex flex-col sm:flex-row gap-3">
-                    <div class="sm:w-36 shrink-0">
-                        <div class="font-bold text-forest text-base">${item.time}</div>
-                        <span class="inline-block text-xs font-bold bg-paperDark text-wood px-2 py-0.5 rounded-md mt-1">停留 ${item.stay}</span>
-                    </div>
-                    <div class="flex-1 space-y-1">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h4 class="font-bold text-lg text-ink">${item.place}</h4>
-                            ${item.badge ? `<span class="text-xs font-bold bg-crimson text-paper px-2.5 py-0.5 rounded-full">${item.badge}</span>` : ''}
-                        </div>
-                        <p class="text-base text-inkLight">${item.desc}</p>
-                        ${item.warn ? `<p class="text-sm font-bold text-crimson bg-crimson/10 p-2 rounded-lg mt-1">${item.warn}</p>` : ''}
-                    </div>
-                </div>
-            `).join('');
-
             document.getElementById('itinerary-content').innerHTML = `
-                <div class="bg-forest/10 p-4 rounded-xl border border-forest/20 space-y-1">
-                    <h3 class="font-serif-title text-xl font-bold text-forest">${data.title}</h3>
-                    <p class="text-sm sm:text-base text-ink font-medium">📍 動線：${data.area}</p>
-                    <p class="text-sm text-wood font-bold">🕰️ ${data.era}</p>
+                <div class="bg-tealInk/10 p-4 rounded-xl border border-tealInk/25">
+                    <h3 class="font-serif-title text-xl font-bold text-tealInk">${data.title}</h3>
+                    <p class="text-sm sm:text-base text-ink mt-1">📍 動線：${data.area}</p>
                 </div>
-                <div class="space-y-3">${itemsHtml}</div>
-                <div class="mt-4 p-4 rounded-xl border-2 border-dashed border-wood/50 bg-paperDark/40 space-y-1">
-                    <div class="font-bold text-wood text-base">📋 【後勤資訊預留區（6 號組員補充）】</div>
-                    <p class="text-sm sm:text-base text-inkLight">${data.logisticsHint}</p>
+                <div class="space-y-3">
+                    ${data.items.map(i => `
+                        <div class="bg-paperCard p-4 rounded-xl border border-tealInk/20 shadow-sm flex flex-col sm:flex-row gap-2.5">
+                            <div class="sm:w-36 shrink-0 font-bold text-tealInk text-base">${i.time}</div>
+                            <div class="flex-1 space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="font-bold text-lg text-ink">${i.place}</h4>
+                                    ${i.badge ? `<span class="text-xs font-bold bg-brick text-paper px-2.5 py-0.5 rounded-full">${i.badge}</span>` : ''}
+                                </div>
+                                <p class="text-base text-inkLight">${i.desc}</p>
+                                ${i.warn ? `<p class="text-sm font-bold text-brick bg-brick/10 p-2 rounded-lg">${i.warn}</p>` : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="p-4 rounded-xl border-2 border-dashed border-tealInk/45 bg-paperDark/50">
+                    <div class="font-bold text-tealInk text-base">📋 【後勤待補區（預留給 6 號組員）】</div>
+                    <p class="text-sm sm:text-base text-inkLight mt-1">${data.logistics}</p>
                 </div>
             `;
         }
 
-        function renderNotesTab() {
-            const unlockedCount = Object.values(state.unlockedNotes).filter(Boolean).length;
-            document.getElementById('notes-count').textContent = `${unlockedCount} / ${NOTES_DATA.length} 已解鎖`;
+        // 偵探筆記渲染 (郵戳護照 + 人物檔案)
+        const CHARS_LIST = [
+            { id: 'axia', name: '阿霞姐', role: '臺東舊站麵攤老闆娘（在地引路人）', desc: '見證 1970 年代窄軌火車與探監家屬背影的熱心在地人。' },
+            { id: 'father', name: '錫質平神父', role: '瑞士白冷會神父（真實歷史人物）', desc: '籌建公東高工與公東教堂，在戒嚴時期用教育守護偏鄉青年尊嚴。' },
+            { id: 'amis', name: '阿美族青年', role: '東海岸部落青年（串聯見證者）', desc: '受柯旗化老師所託冒險送信，連結起部落日常與泰源事件。' },
+            { id: 'laizai', name: '賴在', role: '警衛連台籍衛兵（真實歷史人物）', desc: '對起義知情未報，事後遭判無期徒刑。' },
+            { id: 'zhengzc', name: '鄭正成', role: '泰源事件六人之一（真實歷史人物）', desc: '行動前因畏懼先逃入山區，受五位同伴保護稱遭綁架而免於死刑，改判 15 年 6 個月。' },
+            { id: 'zhengjh', name: '鄭金河（與江炳興等五烈士）', role: '泰源事件核心主謀（真實歷史人物）', desc: '1970 年 2 月 8 日發動起義，落網後五人一肩扛責保護獄友與部落，同年 5 月 30 日就義。' },
+            { id: 'keqh', name: '柯旗化老師', role: '《新英文法》作者（獄中見證者）', desc: '事發時同被關押在泰源監獄，為後世留下珍貴口述與文字見證。' }
+        ];
 
-            document.getElementById('notes-fragments-grid').innerHTML = NOTES_DATA.map(note => {
-                if (state.unlockedNotes[note.id]) {
-                    return `
-                        <div class="bg-white p-4 rounded-xl border-2 border-forest/30 space-y-1.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <h4 class="font-serif-title font-bold text-lg text-forest">🔓 ${note.title}</h4>
-                                <span class="text-xs font-bold bg-forest/10 text-forest px-2.5 py-1 rounded-full">${note.tag}</span>
-                            </div>
-                            <p class="text-base text-ink leading-relaxed">${note.content}</p>
-                        </div>
-                    `;
-                }
-                return `
-                    <div class="bg-paperDark/50 p-4 rounded-xl border-2 border-dashed border-wood/30 flex items-center justify-between text-inkLight">
-                        <span class="font-bold text-base">🔒 尚未解鎖的時代碎片（${note.tag}）</span>
-                        <span class="text-sm">遊玩 Day 1 解鎖</span>
-                    </div>
-                `;
+        function renderNotesTab() {
+            const doneCount = Object.values(state.completedActs).filter(Boolean).length;
+            document.getElementById('stamp-count-badge').textContent = `${doneCount} / 6 枚`;
+
+            document.getElementById('stamps-grid').innerHTML = [1, 2, 3, 4, 5, 6].map(num => {
+                const s = STAMP_INFO[num];
+                const done = state.completedActs[num];
+                return done
+                    ? `<div class="bg-paper p-3 rounded-xl border border-tealInk/25 flex flex-col items-center justify-center gap-1.5">
+                           <div class="w-20 h-20 border-2 border-double border-brick rounded-full text-brick flex flex-col items-center justify-center font-serif-title font-bold text-center -rotate-6">
+                               <span class="text-[10px]">臺東</span><span class="text-sm">${s.place}</span><span class="text-[10px]">${s.date}</span>
+                           </div>
+                           <span class="text-xs font-bold text-tealInk">已蓋章</span>
+                       </div>`
+                    : `<div class="bg-paperDark/50 p-3 rounded-xl border-2 border-dashed border-tealInk/25 flex flex-col items-center justify-center h-28 text-inkLight text-sm font-bold">
+                           🔒 ${s.place}
+                       </div>`;
             }).join('');
 
-            document.getElementById('notes-characters-grid').innerHTML = CHARS_DATA.map(c => {
-                const isUnlocked = c.unlockedBy && state.unlockedChars[c.unlockedBy];
+            document.getElementById('notes-characters-grid').innerHTML = CHARS_LIST.map(c => {
+                const ok = state.unlockedChars[c.id];
                 return `
-                    <div class="p-4 rounded-xl border-2 ${isUnlocked ? 'bg-white border-wood/30' : 'bg-paperDark/40 border-dashed border-wood/30 opacity-80'} space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <h4 class="font-serif-title font-bold text-lg ${isUnlocked ? 'text-crimson' : 'text-inkLight'}">
-                                ${isUnlocked ? '✨ ' + c.name : '🔒 ' + c.name}
-                            </h4>
-                            <span class="text-xs font-bold px-2 py-0.5 rounded-md ${isUnlocked ? 'bg-forest text-paper' : 'bg-paperDark text-wood'}">${c.day}</span>
-                        </div>
-                        <div class="text-sm font-bold text-wood">${c.role}</div>
-                        <p class="text-sm sm:text-base text-inkLight">${isUnlocked ? c.desc : '隨著旅程推進解鎖更多人物故事。'}</p>
+                    <div class="p-4 rounded-xl border-2 ${ok ? 'bg-paperCard border-tealInk/30' : 'bg-paperDark/45 border-dashed border-tealInk/25 opacity-75'} space-y-1">
+                        <div class="font-serif-title font-bold text-lg ${ok ? 'text-brick' : 'text-inkLight'}">${ok ? '✨ ' : '🔒 '}${c.name}</div>
+                        <div class="text-xs font-bold text-tealInk">${c.role}</div>
+                        <p class="text-sm text-inkLight">${ok ? c.desc : '推進劇情後自動解鎖人物檔案。'}</p>
                     </div>
                 `;
             }).join('');
         }
 
-        /* =========================================================
-           6. 初始化啟動
-        ========================================================= */
         window.onload = function () {
             preloadSprites();
+            setStageBackground('station', ASSETS.bgStation);
             selectItineraryDay(1);
+            renderCaseBoard();
             renderNotesTab();
         };
     </script>
