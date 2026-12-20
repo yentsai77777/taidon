@@ -4117,10 +4117,9 @@
             if (!tripMap) {
                 tripMap = L.map('trip-leaflet-map', { zoomControl: true });
 
-                L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-                    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-                    subdomains: 'abcd',
-                    maxZoom: 19
+                L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', {
+                    attribution: '&copy; 內政部國土測繪中心 NLSC',
+                    maxZoom: 18
                 }).addTo(tripMap);
 
                 // 繪製陸路實線與富岡↔綠島跨海虛線
